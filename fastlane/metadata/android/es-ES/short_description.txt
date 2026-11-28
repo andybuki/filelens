@@ -1,0 +1,1 @@
+Quita el GPS y metadatos ocultos antes de compartir. Sin anuncios ni rastreo.

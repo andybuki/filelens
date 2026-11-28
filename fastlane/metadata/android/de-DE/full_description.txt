@@ -1,0 +1,39 @@
+FileLens ist ein leistungsstarker Zwei-Panel-Dateimanager für Android mit integrierter Sicherheitsprüfung. Dateien durchsuchen, organisieren und verwalten — und dann tiefer gehen: Jede Datei auf versteckte Risiken prüfen, bevor Sie sie öffnen oder teilen.
+
+📂 DATEIMANAGER
+• Zwei-Panel-Commander-Modus auf Tablets und Samsung DeX. Ein Panel auf dem Handy.
+• Kopieren, Verschieben, Umbenennen, Löschen mit Rückgängig. Sanftes Löschen in wiederherstellbaren Papierkorb.
+• Stapelweises Umbenennen mit Mustern, Suchen/Ersetzen und regulären Ausdrücken.
+• Zwei Dateien vergleichen: Textdiff, JSON/XML-Strukturvergleich, Bilder nebeneinander.
+• Zwei Ordner vergleichen und synchronisieren. Duplikate per SHA-256 finden.
+• Volle Tastaturunterstützung mit anpassbaren Norton-Commander-F-Tasten.
+• Downloads gegen SHA-256- oder MD5-Hash verifizieren.
+
+🔍 SICHERHEITSPRÜFUNG
+• Magic-Bytes-Erkennung entdeckt Dateiendungs-Diskrepanzen — diese .jpg könnte eine ausführbare Datei sein.
+• Risiko-Badges warnen vor GPS-Daten in Fotos, JavaScript in PDFs, Makros in Office-Dateien, aktiven Inhalten in Archiven.
+• Lokaler Vertrauenswert zeigt die wichtigsten Gründe, warum eine Datei riskant sein könnte.
+• APK-Inspektor: Berechtigungen, Signaturen, Debug-Flags, Tracker, native Bibliotheken.
+
+📄 DETAILLIERTE DATEIVORSCHAU
+• Bilder: EXIF-Daten inkl. GPS, Kameramodell, Aufnahmedatum.
+• Dokumente: DOCX, XLSX, PPTX mit Änderungsverlauf, versteckten Blättern, externen Links.
+• PDFs: Seitenvorschau, JavaScript-Erkennung, eingebettete Dateien, Verschlüsselungsstatus.
+• Archive: ZIP, JAR, APK, TAR, EPUB-Inhalte durchsuchen ohne zu entpacken.
+• Audio/Video: Tags, Codec, Dauer, Albumcover, Video-Thumbnails.
+• Code & Config: syntaxhervorgehobene Vorschau mit Secrets-Scan für JSON, XML, YAML, .env.
+• SQLite: Schema-Browser, Tabellenansicht, schreibgeschütztes Abfragetool.
+• Binär: Hex-Viewer, Entropieanalyse, Dateiheader-Erkennung.
+
+🔒 DATENSCHUTZ
+• EXIF-, OOXML- und PDF-Metadaten vor dem Teilen entfernen — kein Standort-Leak.
+• Bereinigte Kopien mit einem Tipp teilen.
+• Stapel-Datenschutzprüfung: ganze Ordner scannen und bereinigte Kopien als ZIP exportieren.
+• Inspektionsberichte als Markdown oder JSON erstellen.
+
+🛡️ OFFLINE & PRIVAT
+• Keine Konten erforderlich. Keine Analyse außer grundlegender Absturzberichterstattung.
+• Keine Netzwerkverbindungen im Normalbetrieb — alles läuft auf Ihrem Gerät.
+• Einstellungen und Lesezeichen werden in einer lokalen JSON-Datei gesichert, die Sie kontrollieren.
+
+Perfekt für sicherheitsbewusste Nutzer, Journalisten, Systemadministratoren, Entwickler und alle, die verstehen möchten, was sich wirklich in ihren Dateien befindet.

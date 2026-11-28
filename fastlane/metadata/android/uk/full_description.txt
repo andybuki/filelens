@@ -1,0 +1,39 @@
+FileLens es un potente gestor de archivos de doble panel para Android con inspección de seguridad integrada. Navega, organiza y gestiona tus archivos — luego profundiza: inspecciona cualquier archivo en busca de riesgos ocultos antes de abrirlo o compartirlo.
+
+📂 GESTOR DE ARCHIVOS
+• Modo Commander de doble panel en tablets y Samsung DeX. Panel único en el teléfono.
+• Copiar, mover, renombrar, eliminar con deshacer. Eliminación suave a papelera recuperable.
+• Renombrado por lotes con patrones, buscar/reemplazar y expresiones regulares.
+• Comparar dos archivos: diff de texto, diff estructural JSON/XML, imágenes lado a lado.
+• Comparar y sincronizar dos carpetas. Encontrar duplicados mediante SHA-256.
+• Soporte completo de teclado con atajos F personalizables estilo Norton Commander.
+• Verificar descargas con hash SHA-256 o MD5.
+
+🔍 INSPECTOR DE SEGURIDAD
+• La detección de magic-bytes captura discrepancias de extensión — ese .jpg podría ser un ejecutable.
+• Las insignias de riesgo alertan sobre datos GPS en fotos, JavaScript en PDFs, macros en archivos Office, contenido activo en archivos comprimidos.
+• Puntuación de confianza local que muestra las principales razones por las que un archivo podría ser riesgoso.
+• Inspector APK: permisos, firmas, flags de depuración, rastreadores, bibliotecas nativas.
+
+📄 VISTA PREVIA PROFUNDA DE ARCHIVOS
+• Imágenes: datos EXIF incluyendo GPS, modelo de cámara, fechas.
+• Documentos: DOCX, XLSX, PPTX con historial de revisiones, hojas ocultas, enlaces externos.
+• PDFs: miniaturas de páginas, detección de JavaScript, archivos incrustados, estado de cifrado.
+• Archivos comprimidos: explorar contenido de ZIP, JAR, APK, TAR, EPUB sin extraer.
+• Audio/Video: etiquetas, códec, duración, portada de álbum, miniaturas de video.
+• Código y Config: vista previa con resaltado de sintaxis y escaneo de secretos para JSON, XML, YAML, .env.
+• SQLite: explorador de esquema, visor de tablas, herramienta de consulta de solo lectura.
+• Binario: visor hexadecimal, análisis de entropía, detección de cabecera de archivo.
+
+🔒 PROTECCIÓN DE PRIVACIDAD
+• Eliminar metadatos EXIF, OOXML y PDF antes de compartir — sin fugas de ubicación.
+• Compartir copias limpias con un toque.
+• Auditoría de privacidad por lotes: escanear carpetas completas y exportar copias limpias como ZIP.
+• Generar informes de inspección en Markdown o JSON.
+
+🛡️ SIN CONEXIÓN Y PRIVADO
+• Sin cuentas necesarias. Sin análisis más allá de informes básicos de fallos.
+• Sin llamadas de red durante el uso normal — todo funciona en tu dispositivo.
+• Ajustes y marcadores respaldados en un archivo JSON local que tú controlas.
+
+Perfecto para usuarios conscientes de la seguridad, periodistas, administradores de sistemas, desarrolladores y cualquiera que quiera entender qué hay realmente dentro de sus archivos antes de compartirlos.

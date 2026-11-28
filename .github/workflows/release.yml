@@ -28,14 +28,16 @@ jobs:
         id: version
         run: echo "VERSION=${GITHUB_REF_NAME#v}" >> $GITHUB_OUTPUT
 
-      - name: Build release APK
-        run: ./gradlew assembleRelease
+      - name: Build release APKs (play + fdroid flavours)
+        run: ./gradlew assemblePlayRelease assembleFdroidRelease
 
-      - name: Upload release APK
+      - name: Upload release APKs
         uses: actions/upload-artifact@v4
         with:
           name: release-apk
-          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          path: |
+            app/build/outputs/apk/play/release/app-play-release-unsigned.apk
+            app/build/outputs/apk/fdroid/release/app-fdroid-release-unsigned.apk
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -44,4 +46,5 @@ jobs:
           draft: true
           generate_release_notes: true
           files: |
-            app/build/outputs/apk/release/app-release-unsigned.apk
+            app/build/outputs/apk/play/release/app-play-release-unsigned.apk
+            app/build/outputs/apk/fdroid/release/app-fdroid-release-unsigned.apk

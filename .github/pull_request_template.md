@@ -3,7 +3,7 @@
 ## How it was tested
 
 ## Checklist
-- [ ] `./gradlew testDebugUnitTest lintDebug assembleDebug` passes
+- [ ] `./gradlew testPlayDebugUnitTest testFdroidDebugUnitTest lintPlayDebug lintFdroidDebug assemblePlayDebug assembleFdroidRelease` passes
 - [ ] New or changed behaviour has unit tests
 - [ ] No new network calls, analytics or ad SDKs
 - [ ] No real private files, keys or personal data in code, tests or screenshots
