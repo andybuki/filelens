@@ -30,3 +30,6 @@ replay_pid*.log
 *.p12
 .env
 .env.*
+
+# Kotlin compiler daemon state
+.kotlin/

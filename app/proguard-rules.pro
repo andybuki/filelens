@@ -44,3 +44,8 @@
 -dontwarn com.google.api.**
 -dontwarn org.jspecify.annotations.**
 -dontwarn javax.annotation.**
+
+# PdfBox-Android (Safe Share PDF metadata stripping). The optional JPEG2000
+# codec is not bundled; filters are looked up by name at runtime.
+-dontwarn com.gemalto.jp2.**
+-keep class com.tom_roush.pdfbox.filter.** { *; }

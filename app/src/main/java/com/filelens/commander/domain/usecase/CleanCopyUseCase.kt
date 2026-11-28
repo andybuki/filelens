@@ -4,34 +4,44 @@ import androidx.exifinterface.media.ExifInterface
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 
+/**
+ * Creates a copy of a file with identifying metadata removed, for Safe Share.
+ *
+ * Contract: [CleanResult.Success] is only returned when the copy was actually
+ * cleaned (or the format has nothing we know how to clean). Any failure while
+ * cleaning returns [CleanResult.Error] and deletes the partially written copy,
+ * so the caller never shares an uncleaned file believing it is clean.
+ */
 @Singleton
 class CleanCopyUseCase @Inject constructor() {
 
     suspend fun createCleanedCopy(sourcePath: String, targetDir: String): CleanResult = withContext(Dispatchers.IO) {
+        val source = File(sourcePath)
+        val ext = source.extension.lowercase()
+        val target = File(targetDir, "${source.nameWithoutExtension}_clean.${source.extension}")
         try {
-            val source = File(sourcePath)
-            val ext = source.extension.lowercase()
-            val cleanName = "${source.nameWithoutExtension}_clean.${source.extension}"
-            val target = File(targetDir, cleanName)
-
-            source.copyTo(target, overwrite = true)
-
-            val strippedFields = mutableListOf<String>()
-
-            when (ext) {
-                "jpg", "jpeg", "png", "webp", "tiff", "tif" -> {
-                    stripExif(target, strippedFields)
+            val stripped = when (ext) {
+                in EXIF_WRITABLE_EXTENSIONS -> {
+                    source.copyTo(target, overwrite = true)
+                    stripExif(target)
                 }
-                "docx", "xlsx", "pptx" -> {
-                    stripOoxmlMetadata(target, strippedFields)
+                // ExifInterface can read but not rewrite TIFF; refuse rather
+                // than hand back an untouched copy labelled "cleaned".
+                "tiff", "tif" -> throw IOException("Removing metadata from TIFF images is not supported yet")
+                in OoxmlMetadataStripper.EXTENSIONS -> OoxmlMetadataStripper.strip(source, target)
+                in PdfMetadataStripper.EXTENSIONS -> PdfMetadataStripper.strip(source, target)
+                else -> {
+                    source.copyTo(target, overwrite = true)
+                    emptyList()
                 }
             }
-
-            CleanResult.Success(target.absolutePath, strippedFields)
+            CleanResult.Success(target.absolutePath, stripped)
         } catch (e: Exception) {
+            target.delete()
             CleanResult.Error(e.message ?: "Failed to create cleaned copy")
         }
     }
@@ -59,68 +69,39 @@ class CleanCopyUseCase @Inject constructor() {
         return found
     }
 
-    private fun stripExif(file: File, stripped: MutableList<String>) {
-        try {
-            val exif = ExifInterface(file.absolutePath)
-            val gpsFields = GPS_TAGS
-            val personalFields = listOf(
-                ExifInterface.TAG_ARTIST, ExifInterface.TAG_COPYRIGHT,
-                ExifInterface.TAG_SOFTWARE, ExifInterface.TAG_CAMERA_OWNER_NAME,
-                ExifInterface.TAG_BODY_SERIAL_NUMBER, ExifInterface.TAG_LENS_SERIAL_NUMBER
-            )
-
-            for (tag in gpsFields) {
-                if (exif.getAttribute(tag) != null) {
-                    exif.setAttribute(tag, null)
-                    stripped.add("GPS data")
-                }
+    /** Throws if the EXIF block cannot be rewritten. */
+    private fun stripExif(file: File): List<String> {
+        val exif = ExifInterface(file.absolutePath)
+        val stripped = linkedSetOf<String>()
+        for (tag in GPS_TAGS) {
+            if (exif.getAttribute(tag) != null) {
+                exif.setAttribute(tag, null)
+                stripped += "GPS data"
             }
-            for (tag in personalFields) {
-                if (exif.getAttribute(tag) != null) {
-                    exif.setAttribute(tag, null)
-                    stripped.add(tag)
-                }
+        }
+        for (tag in PERSONAL_EXIF_TAGS) {
+            if (exif.getAttribute(tag) != null) {
+                exif.setAttribute(tag, null)
+                stripped += tag
             }
-
-            exif.saveAttributes()
-            val distinct = stripped.distinct()
-            stripped.clear()
-            stripped.addAll(distinct)
-        } catch (_: Exception) {}
-    }
-
-    private fun stripOoxmlMetadata(file: File, stripped: MutableList<String>) {
-        try {
-            val tempFile = File(file.parent, ".tmp_${file.name}")
-            val zipIn = java.util.zip.ZipFile(file)
-            val zipOut = java.util.zip.ZipOutputStream(tempFile.outputStream())
-
-            for (entry in zipIn.entries()) {
-                if (entry.name == "docProps/core.xml" || entry.name == "docProps/app.xml") {
-                    stripped.add("Office metadata (${entry.name})")
-                    val newEntry = java.util.zip.ZipEntry(entry.name)
-                    zipOut.putNextEntry(newEntry)
-                    val emptyXml = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"/>"""
-                    zipOut.write(emptyXml.toByteArray())
-                    zipOut.closeEntry()
-                    continue
-                }
-                val newEntry = java.util.zip.ZipEntry(entry.name)
-                zipOut.putNextEntry(newEntry)
-                zipIn.getInputStream(entry).use { it.copyTo(zipOut) }
-                zipOut.closeEntry()
-            }
-
-            zipOut.close()
-            zipIn.close()
-            tempFile.renameTo(file)
-        } catch (_: Exception) {}
+        }
+        exif.saveAttributes()
+        return stripped.toList()
     }
 
     companion object {
         /** Formats whose EXIF block ExifInterface can rewrite in place. */
         val EXIF_WRITABLE_EXTENSIONS = setOf("jpg", "jpeg", "png", "webp")
+
+        /** Every extension [createCleanedCopy] actually removes metadata from. */
+        val CLEANABLE_EXTENSIONS: Set<String> =
+            EXIF_WRITABLE_EXTENSIONS + OoxmlMetadataStripper.EXTENSIONS + PdfMetadataStripper.EXTENSIONS
+
+        private val PERSONAL_EXIF_TAGS = listOf(
+            ExifInterface.TAG_ARTIST, ExifInterface.TAG_COPYRIGHT,
+            ExifInterface.TAG_SOFTWARE, ExifInterface.TAG_CAMERA_OWNER_NAME,
+            ExifInterface.TAG_BODY_SERIAL_NUMBER, ExifInterface.TAG_LENS_SERIAL_NUMBER
+        )
 
         val GPS_TAGS = listOf(
             ExifInterface.TAG_GPS_VERSION_ID,

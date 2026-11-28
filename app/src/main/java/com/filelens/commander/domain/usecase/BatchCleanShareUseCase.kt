@@ -24,10 +24,7 @@ class BatchCleanShareUseCase @Inject constructor(
         val errorMessage: String? = null
     )
 
-    private val cleanableExtensions = setOf(
-        "jpg", "jpeg", "png", "webp", "tiff", "tif",
-        "docx", "xlsx", "pptx"
-    )
+    private val cleanableExtensions = CleanCopyUseCase.CLEANABLE_EXTENSIONS
 
     suspend fun cleanAndPackage(paths: List<String>): BatchCleanResult = withContext(Dispatchers.IO) {
         if (paths.isEmpty()) {

@@ -42,7 +42,7 @@ your device.
 - Archives (ZIP, RAR, 7z, TAR, JAR, APK, EPUB) browsed without extracting; SQLite, JSON, XML, YAML, `.env` with a secrets scan; hex viewer and entropy.
 
 **Privacy**
-- Safe Share: strips EXIF, OOXML and PDF metadata before sharing.
+- Safe Share: strips EXIF/GPS from photos, document properties (author, company, dates, custom properties) from DOCX/XLSX/PPTX, and the Info dictionary and XMP metadata from PDF before sharing. Comments and tracked changes are flagged but not removed.
 - "Share without location" and "Inspect with FileLens" entries in Android's share menu, usable without opening the file manager.
 - Batch privacy audit of a folder, reports in Markdown or JSON.
 
