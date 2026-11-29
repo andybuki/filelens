@@ -1,4 +1,4 @@
-FileLens 1.2.0
+FileLens 1.2.2
 
 • FileLens ile incele: WhatsApp, Telegram, e-posta veya tarayıcıdaki dosyaları Paylaş ya da Birlikte aç ile doğrudan denetleyicide aç.
 • Konum olmadan paylaş: FileLens, fotoğrafları paylaşmadan önce GPS konumunu kaldırır.

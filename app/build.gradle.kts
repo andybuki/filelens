@@ -16,8 +16,8 @@ android {
         applicationId = "app.com.filelens"
         minSdk = 26
         targetSdk = 36
-        versionCode = 20
-        versionName = "1.2.1"
+        versionCode = 21
+        versionName = "1.2.2"
     }
 
     // Two distribution channels built from the same sources:

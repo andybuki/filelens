@@ -1,4 +1,4 @@
-FileLens 1.2.0
+FileLens 1.2.2
 
 • Sprawdź w FileLens: otwieraj pliki z WhatsAppa, Telegrama, poczty lub przeglądarki prosto w inspektorze przez Udostępnij lub Otwórz za pomocą.
 • Udostępnij bez lokalizacji: FileLens usuwa lokalizację GPS przed udostępnieniem zdjęć.

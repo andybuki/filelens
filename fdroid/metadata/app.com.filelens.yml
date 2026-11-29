@@ -20,14 +20,14 @@ RepoType: git
 Repo: https://github.com/andybuki/filelens.git
 
 Builds:
-  - versionName: 1.2.0
+  - versionName: 1.2.2
     versionCode: 19
-    commit: v1.2.0
+    commit: v1.2.2
     subdir: app
     gradle:
       - fdroid
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9.]+$
-CurrentVersion: 1.2.0
+CurrentVersion: 1.2.2
 CurrentVersionCode: 19
