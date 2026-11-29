@@ -132,7 +132,7 @@ object Risks {
         title = "Document contains tracked changes",
         description = "Inserted or deleted content from previous edits is still inside the file.",
         whyItMatters = "Tracked changes can reveal deleted text, previous reviewers, or sensitive edits that were never meant to be shared.",
-        recommendedAction = "Accept or reject all changes in Word before sharing, or use Share cleaned copy.",
+        recommendedAction = "Accept or reject all changes in Word before sharing. Share cleaned copy removes document properties only, not tracked changes.",
         evidence = mapOf("Marker" to "<w:ins> / <w:del>"),
         detector = "OfficeInspector",
         learnMoreKey = "office-tracked-changes"

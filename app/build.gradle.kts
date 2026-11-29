@@ -166,6 +166,13 @@ dependencies {
     implementation(libs.androidx.security.crypto)
     implementation(libs.androidx.biometric)
     implementation(libs.androidx.appcompat)
+    implementation(libs.play.review.ktx)
+    // PDF metadata stripping for Safe Share (Apache-2.0). Bouncy Castle is only
+    // needed for encrypted/signed PDFs, which CleanCopyUseCase refuses; smbj
+    // already brings bcprov-jdk18on, and the jdk15to18 flavour would clash.
+    implementation(libs.pdfbox.android) {
+        exclude(group = "org.bouncycastle")
+    }
     // Play In-App Review (proprietary Play Core): Play build only. The fdroid
     // flavour ships a no-op ReviewLauncher (src/fdroid/).
     "playImplementation"(libs.play.review.ktx)
