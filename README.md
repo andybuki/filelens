@@ -68,10 +68,17 @@ Requirements: JDK 17 and the Android SDK (API 36). Android Studio works out of t
 ```bash
 git clone https://github.com/andybuki/filelens.git
 cd filelens
-./gradlew assembleDebug          # app/build/outputs/apk/debug/app-debug.apk
-./gradlew testDebugUnitTest      # unit tests
-./gradlew lintDebug              # Android lint
+./gradlew assemblePlayDebug      # app/build/outputs/apk/play/debug/app-play-debug.apk
+./gradlew assembleFdroidRelease  # the build F-Droid makes (no Google libraries)
+./gradlew testPlayDebugUnitTest testFdroidDebugUnitTest   # unit tests
+./gradlew lintPlayDebug lintFdroidDebug                   # Android lint
 ```
+
+There are two distribution flavours. `play` is the Google Play build: it uses
+Play In-App Review and loads Roboto through the Google Fonts provider in Play
+services. `fdroid` contains no Google Play code: there is no review prompt and
+the fonts are bundled. Flavour-specific code is in `app/src/play/` and
+`app/src/fdroid/`. See [fdroid/README.md](fdroid/README.md) for F-Droid notes.
 
 ## Project structure
 
@@ -87,6 +94,10 @@ app/src/main/java/com/filelens/commander/
 ├── di/          Hilt modules
 └── widget/      Home-screen widget
 app/src/main/play/   Play Store listing in 15 languages (published by CI)
+app/src/play/        Google Play flavour: In-App Review, downloadable Google Fonts
+app/src/fdroid/      F-Droid flavour: no-op review, bundled Roboto / Roboto Mono
+fastlane/            F-Droid listing, generated from the Play listing (fdroid/sync-fastlane.py)
+fdroid/              Draft F-Droid metadata and submission notes
 design/              Design system: tokens, brand assets, UI kit prototypes
 store/               Screenshot generator and store assets
 ```

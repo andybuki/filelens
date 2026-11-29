@@ -7,6 +7,9 @@ name: Publish Play Store listing
 #
 # AAB upload is opt-in via the workflow_dispatch input — keeps day-to-day
 # listing edits decoupled from build promotion.
+#
+# Only the "play" product flavour is publishable (the fdroid flavour has
+# Gradle Play Publisher disabled), so every task below names PlayRelease.
 
 on:
   push:
@@ -84,10 +87,10 @@ jobs:
           PY
 
       - name: Publish listing text + graphics
-        run: ./gradlew :app:publishListing --no-daemon --stacktrace
+        run: ./gradlew :app:publishPlayReleaseListing --no-daemon --stacktrace
 
       - name: Publish release notes
-        run: ./gradlew :app:publishProducts --no-daemon --stacktrace || true
+        run: ./gradlew :app:publishPlayReleaseProducts --no-daemon --stacktrace || true
         # publishProducts is a no-op when there are no in-app products. The
         # release notes themselves ride with the bundle publish below; when
         # the bundle is not uploaded we still want the listing changes to
@@ -95,4 +98,4 @@ jobs:
 
       - name: Publish AAB (opt-in)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_bundle == true }}
-        run: ./gradlew :app:publishBundle --no-daemon --stacktrace
+        run: ./gradlew :app:publishPlayReleaseBundle --no-daemon --stacktrace

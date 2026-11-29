@@ -3,13 +3,16 @@ package com.filelens.commander.ui.util
 import android.app.Activity
 import android.content.Context
 import androidx.core.content.edit
-import com.google.android.play.core.review.ReviewManagerFactory
 
 /**
  * Asks for a Play rating once the user has clearly got value from the app.
  * Points come from finished inspections (1) and Safe Shares (3); the prompt is
  * only attempted while the user is looking at an inspection result, never
  * while a share sheet covers the app. Play applies its own quota on top.
+ *
+ * The store-specific part lives in [ReviewLauncher], which has one
+ * implementation per distribution flavour (src/play/ and src/fdroid/). In the
+ * fdroid build it is a no-op and nothing is recorded.
  */
 object InAppReview {
 
@@ -25,10 +28,12 @@ object InAppReview {
     const val REASK_AFTER_MS = 120L * 24 * 60 * 60 * 1000
 
     fun recordSafeShare(context: Context) {
+        if (!ReviewLauncher.isAvailable) return
         addPoints(context, POINTS_SAFE_SHARE)
     }
 
     fun onInspectionCompleted(activity: Activity) {
+        if (!ReviewLauncher.isAvailable) return
         val prefs = addPoints(activity, POINTS_INSPECTION)
         val now = System.currentTimeMillis()
         if (!shouldAsk(
@@ -42,12 +47,7 @@ object InAppReview {
             putLong(KEY_LAST_ASKED, now)
             putInt(KEY_POINTS, 0)
         }
-        val manager = ReviewManagerFactory.create(activity)
-        manager.requestReviewFlow().addOnCompleteListener { request ->
-            if (request.isSuccessful && !activity.isFinishing) {
-                manager.launchReviewFlow(activity, request.result)
-            }
-        }
+        ReviewLauncher.launch(activity)
     }
 
     fun shouldAsk(points: Int, firstSeen: Long, lastAsked: Long, now: Long): Boolean =

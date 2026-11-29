@@ -1,0 +1,39 @@
+FileLens, yerleşik güvenlik denetimi özelliğine sahip güçlü bir çift panelli Android dosya yöneticisidir. Dosyalarınızı göz atın, düzenleyin ve yönetin — sonra derinlere inin: herhangi bir dosyayı açmadan veya paylaşmadan önce gizli riskleri inceleyin.
+
+📂 DOSYA YÖNETİCİSİ
+• Tabletlerde ve Samsung DeX'te çift panelli Commander modu. Telefonda tek panel.
+• Geri alma ile kopyalama, taşıma, yeniden adlandırma, silme. Kurtarılabilir çöp kutusuna yumuşak silme.
+• Kalıplar, bul/değiştir ve düzenli ifadelerle toplu yeniden adlandırma.
+• İki dosyayı karşılaştırma: metin farkı, JSON/XML yapısal farkı, görüntüleri yan yana.
+• İki klasörü karşılaştırma ve senkronize etme. SHA-256 ile yinelenen dosyaları bulma.
+• Özelleştirilebilir Norton Commander F-tuşu kısayollarıyla tam klavye desteği.
+• SHA-256 veya MD5 hash ile indirme doğrulama.
+
+🔍 GÜVENLİK DENETÇİSİ
+• Sihirli bayt tespiti uzantı uyumsuzluklarını yakalar — o .jpg aslında bir yürütülebilir dosya olabilir.
+• Risk rozetleri fotoğraflardaki GPS verilerini, PDF'lerdeki JavaScript'i, Office dosyalarındaki makroları, arşivlerdeki aktif içeriği işaretler.
+• Yerel güven puanı, bir dosyanın neden riskli olabileceğinin başlıca nedenlerini gösterir.
+• APK denetçisi: izinler, imzalar, hata ayıklama bayrakları, izleyiciler, yerel kütüphaneler.
+
+📄 DERİN DOSYA ÖNİZLEME
+• Görüntüler: GPS, kamera modeli, tarihler dahil EXIF verileri.
+• Belgeler: DOCX, XLSX, PPTX revizyon geçmişi, gizli sayfalar, harici bağlantılar.
+• PDF: sayfa küçük resimleri, JavaScript tespiti, gömülü dosyalar, şifreleme durumu.
+• Arşivler: ZIP, JAR, APK, TAR, EPUB içeriğini çıkarmadan göz atma.
+• Ses/Video: etiketler, codec, süre, albüm kapağı, video küçük resimleri.
+• Kod ve Yapılandırma: JSON, XML, YAML, .env dosyaları için gizli dizi taramalı sözdizimi vurgulu önizleme.
+• SQLite: şema tarayıcı, tablo görüntüleyici, salt okunur sorgu aracı.
+• İkili: hex görüntüleyici, entropi analizi, dosya başlığı tespiti.
+
+🔒 GİZLİLİK KORUMASI
+• Paylaşmadan önce EXIF, OOXML ve PDF meta verilerini kaldırma — konum sızıntısı yok.
+• Tek dokunuşla temizlenmiş kopyaları paylaşma.
+• Toplu gizlilik denetimi: tüm klasörleri tarama ve temizlenmiş kopyaları ZIP olarak dışa aktarma.
+• Markdown veya JSON formatında denetim raporları oluşturma.
+
+🛡️ ÇEVRİMDIŞI VE ÖZEL
+• Hesap gerekli değil. Temel çökme raporlaması dışında analiz yok.
+• Normal kullanımda ağ çağrısı yok — her şey cihazınızda çalışır.
+• Ayarlar ve yer imleri sizin kontrol ettiğiniz yerel bir JSON dosyasına yedeklenir.
+
+Güvenlik bilincine sahip kullanıcılar, gazeteciler, sistem yöneticileri, geliştiriciler ve dosyalarını paylaşmadan önce içinde ne olduğunu anlamak isteyen herkes için mükemmel.
