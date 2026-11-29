@@ -1,4 +1,4 @@
-FileLens 1.2.2
+FileLens 1.2.3
 
 • Inspeccionar con FileLens: abre archivos de WhatsApp, Telegram, correo o el navegador directamente en el inspector con Compartir o Abrir con.
 • Compartir sin ubicación: FileLens elimina la ubicación GPS antes de compartir fotos.
