@@ -20,6 +20,39 @@ android {
         versionName = "1.2.0"
     }
 
+    // Two distribution channels built from the same sources:
+    //  - play:   Google Play build (in-app review via Play Core, Roboto served by
+    //            the Google Fonts provider in Play services). Unchanged behaviour.
+    //  - fdroid: free-software-only build for F-Droid. No Play Core / Play
+    //            services code; fonts are bundled in the APK instead.
+    // Flavour-specific code lives in src/play/ and src/fdroid/.
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("play") {
+            dimension = "distribution"
+            isDefault = true
+        }
+        create("fdroid") {
+            dimension = "distribution"
+        }
+    }
+
+    // The "dependency metadata" block AGP embeds in APKs is encrypted with a
+    // Google key and cannot be inspected; F-Droid asks apps to turn it off.
+    // Play receives an AAB (includeInBundle stays on), so the Play build is
+    // unaffected.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = true
+    }
+
+    // Gradle Play Publisher: only the "play" flavour publishes (see play {}).
+    playConfigs {
+        register("play") {
+            enabled.set(true)
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -76,6 +109,10 @@ android {
 }
 
 play {
+    // Publishing is only meaningful for the "play" flavour; it is switched off
+    // globally here and re-enabled for that flavour in playConfigs below, so
+    // the fdroid variants get no publish tasks and never need credentials.
+    enabled.set(false)
     // Service-account JSON injected by CI (PLAY_SERVICE_ACCOUNT_JSON secret) or
     // dropped into app/play-service-account.json locally. Kept out of git via
     // the root .gitignore.
@@ -104,7 +141,9 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.compose.material3.window.size)
-    implementation(libs.androidx.compose.ui.text.google.fonts)
+    // Downloadable Google Fonts go through Play services: Play build only.
+    // The fdroid flavour bundles the font files (src/fdroid/res/font).
+    "playImplementation"(libs.androidx.compose.ui.text.google.fonts)
 
     implementation(libs.androidx.navigation.compose)
 
@@ -127,7 +166,9 @@ dependencies {
     implementation(libs.androidx.security.crypto)
     implementation(libs.androidx.biometric)
     implementation(libs.androidx.appcompat)
-    implementation(libs.play.review.ktx)
+    // Play In-App Review (proprietary Play Core): Play build only. The fdroid
+    // flavour ships a no-op ReviewLauncher (src/fdroid/).
+    "playImplementation"(libs.play.review.ktx)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
 

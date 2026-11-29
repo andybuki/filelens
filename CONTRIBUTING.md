@@ -28,7 +28,7 @@ build of FileLens under the same terms.
 - Add or update unit tests and run the checks before opening a PR:
 
 ```bash
-./gradlew testDebugUnitTest lintDebug assembleDebug
+./gradlew testPlayDebugUnitTest testFdroidDebugUnitTest lintPlayDebug lintFdroidDebug assemblePlayDebug assembleFdroidRelease
 ```
 
 - Small, focused pull requests are easier to review.
