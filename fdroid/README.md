@@ -133,7 +133,7 @@ the merge request. Say what is true: AI tools helped write code, and you are
 the author and maintainer.
 
 1. Decide the RAR question above and merge the result into `main`.
-2. Tag a release that contains the fdroid flavour, for example `v1.2.1`.
+2. Tag a release that contains the fdroid flavour, for example `v1.2.3`.
    Bump `versionCode` first if Play already has the current one. Then update
    `versionName`, `versionCode`, `commit`, `CurrentVersion` and
    `CurrentVersionCode` in `metadata/app.com.filelens.yml`. Existing tags

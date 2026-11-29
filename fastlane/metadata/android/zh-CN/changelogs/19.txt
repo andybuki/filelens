@@ -1,4 +1,4 @@
-FileLens 1.2.0
+FileLens 1.2.3
 
 • 使用 FileLens 检查：通过“分享”或“打开方式”，直接在检查器中打开来自微信、Telegram、邮件或浏览器的文件。
 • 分享时去除位置：分享照片前，FileLens 会先移除 GPS 位置。

@@ -1,4 +1,4 @@
-FileLens 1.2.0
+FileLens 1.2.3
 
 • FileLensで検査：WhatsApp、Telegram、メール、ブラウザのファイルを「共有」や「アプリで開く」からそのままインスペクタで開けます。
 • 位置情報なしで共有：写真を共有する前にFileLensがGPS位置情報を削除します。
