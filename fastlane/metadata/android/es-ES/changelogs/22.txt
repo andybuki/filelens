@@ -1,0 +1,9 @@
+FileLens 1.2.3
+
+• Inspeccionar con FileLens: abre archivos de WhatsApp, Telegram, correo o el navegador directamente en el inspector con Compartir o Abrir con.
+• Compartir sin ubicación: FileLens elimina la ubicación GPS antes de compartir fotos.
+• Widget de inicio: Búsqueda, Descargas, Imágenes y Archivos con un toque.
+• Colores del fondo (Material You) en Android 12+.
+• Compartir seguro elimina más datos de ubicación.
+
+Sin conexión. Sin cuentas. Sin rastreo.
