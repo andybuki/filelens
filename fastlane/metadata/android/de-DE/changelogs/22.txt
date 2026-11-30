@@ -1,0 +1,9 @@
+FileLens 1.2.3
+
+• Mit FileLens prüfen: Dateien aus WhatsApp, Telegram, E-Mail oder Browser über Teilen oder Öffnen mit direkt im Inspektor öffnen.
+• Ohne Standort teilen: FileLens entfernt den GPS-Standort, bevor Fotos geteilt werden.
+• Startbildschirm-Widget: Suche, Downloads, Bilder und Dateien mit einem Tipp.
+• Hintergrundfarben (Material You) ab Android 12.
+• Sicher teilen entfernt jetzt mehr Standortfelder.
+
+Offline. Keine Konten. Kein Tracking.
