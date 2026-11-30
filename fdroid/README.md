@@ -3,7 +3,7 @@
 This folder holds what is needed to get FileLens into the main F-Droid
 repository. Nothing here has been submitted yet.
 
-- `metadata/app.com.filelens.yml`: draft build recipe for
+- `metadata/app.com.filelens.yml`: build recipe for
   [fdroiddata](https://gitlab.com/fdroid/fdroiddata).
 - `sync-fastlane.py`: generates the F-Droid store listing in
   `fastlane/metadata/android/` from the Play listing.
@@ -143,7 +143,8 @@ the author and maintainer.
    increases.
 3. Fork https://gitlab.com/fdroid/fdroiddata on GitLab and clone your fork.
 4. Copy `fdroid/metadata/app.com.filelens.yml` to `metadata/app.com.filelens.yml`
-   in the fork (drop the comment header if you like).
+   in the fork unchanged. It has no comment header on purpose: the fdroiddata
+   CI runs `fdroid rewritemeta` and fails on any formatting difference.
 5. Optionally check it locally with fdroidserver installed
    (`pip install fdroidserver`):
 

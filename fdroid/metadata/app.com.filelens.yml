@@ -1,11 +1,3 @@
-# DRAFT build recipe for fdroiddata (https://gitlab.com/fdroid/fdroiddata).
-# Copy to metadata/app.com.filelens.yml in your fork of fdroiddata.
-# See fdroid/README.md in this repository before submitting. In particular:
-#   * Builds[0].commit must be a tag that contains the fdroid flavour
-#     (v1.0.2 and earlier tags do not). Tag a release first.
-#   * RAR support (junrar, UnRAR licence) has to be decided first, see the
-#     README. As this draft stands, F-Droid's scanner flags junrar.
-
 Categories:
   - File Manager
   - Security
