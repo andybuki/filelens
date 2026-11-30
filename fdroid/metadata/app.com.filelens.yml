@@ -2,6 +2,7 @@ Categories:
   - File Manager
   - Security
 License: GPL-3.0-only
+AuthorName: andybuki
 SourceCode: https://github.com/andybuki/filelens
 IssueTracker: https://github.com/andybuki/filelens/issues
 Changelog: https://github.com/andybuki/filelens/releases
@@ -14,7 +15,7 @@ Repo: https://github.com/andybuki/filelens.git
 Builds:
   - versionName: 1.2.3
     versionCode: 22
-    commit: v1.2.3
+    commit: e87af00f0369e842f0ccf42d525fd2a3634c78bf
     subdir: app
     gradle:
       - fdroid
