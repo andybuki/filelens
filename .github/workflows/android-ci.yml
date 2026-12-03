@@ -88,11 +88,11 @@ jobs:
       - name: Check APK for Google proprietary classes
         run: |
           apk=app/build/outputs/apk/fdroid/release/app-fdroid-release-unsigned.apk
-          if unzip -p "$apk" 'classes*.dex' | grep -a -q -E 'Lcom/google/android/(gms|play)/|Lcom/google/firebase/'; then
-            echo "::error::fdroid APK references com.google.android.gms / play / firebase classes"
+          if unzip -p "$apk" 'classes*.dex' | grep -a -q -E 'Lcom/google/android/(gms|play)/|Lcom/google/firebase/|Lcom/github/junrar/'; then
+            echo "::error::fdroid APK references com.google.android.gms / play / firebase or junrar classes"
             exit 1
           fi
-          echo "No Play services / Play Core / Firebase classes found."
+          echo "No Play services / Play Core / Firebase / junrar classes found."
 
       - name: Check fastlane metadata is in sync with the Play listing
         run: python3 fdroid/sync-fastlane.py --check

@@ -1,0 +1,9 @@
+FileLens 1.2.4
+
+• Inspect with FileLens: open any file from WhatsApp, Telegram, email or your browser straight in the inspector, via Share or Open with.
+• Share without location: share photos and FileLens removes the GPS location first.
+• Home-screen widget: Search, Downloads, Images and Files in one tap.
+• Wallpaper colors (Material You) on Android 12+.
+• Safe Share now removes more location fields.
+
+Offline. No accounts. No tracking.

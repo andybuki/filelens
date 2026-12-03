@@ -38,44 +38,30 @@ CI (`.github/workflows/android-ci.yml`, job "F-Droid build") builds the fdroid
 APK, fails if it contains `com.google.android.gms`, `com.google.android.play`
 or Firebase classes, and checks that `fastlane/` matches the Play listing.
 
-## Decide before submitting: RAR support (junrar)
+## RAR support (junrar): Play build only
 
-RAR browsing uses [junrar](https://github.com/junrar/junrar). junrar is
-derived from RARLAB's UnRAR source and is under the **UnRAR licence**. That
-licence forbids using the code to recreate the RAR compression algorithm, so it
-is not an OSI/FSF free licence. F-Droid treats it as non-free:
+RAR browsing uses [junrar](https://github.com/junrar/junrar), which is derived
+from RARLAB's UnRAR source and is under the **UnRAR licence**. That licence is
+not an OSI/FSF free licence, and F-Droid's scanner stops the build with
+`Found usual suspect 'libs.junrar: com.github.junrar:junrar'` (seen on the
+first fdroiddata merge request pipeline).
 
-- `fdroid scanner` (fdroidserver 2.4.6) run on this repository with
-  `gradle: [fdroid]` reports exactly one problem:
-  `Found usual suspect 'libs.junrar: com.github.junrar:junrar'`. Its binary
-  scan of `app-fdroid-release-unsigned.apk` finds 97 problems, all of them
-  `com/github/junrar/*` classes. The Play APK has the same 97 plus 6 Google
-  Play classes.
-- Other file managers in F-Droid remove it. Amaze's recipe says "junrar and
-  cloudrail are stubs", and Material Files builds without its `nonfree` code.
+Decision: junrar is a `playImplementation` dependency only.
 
-Options:
+- `src/play/.../vfs/RarEntryNode.kt` is the real implementation.
+- `src/fdroid/.../vfs/RarEntryNode.kt` is a stub with `IS_SUPPORTED = false`
+  whose `fromFile()` returns `null`. `FileListViewModel` only tries to open a
+  `.rar` file as a folder when `IS_SUPPORTED` is true, so in the F-Droid build
+  a RAR file opens like any other file (inspector, share). RAR files are still
+  detected by their magic bytes; that code does not use junrar.
+- The store listings do not mention RAR browsing, so the F-Droid listing needs
+  no change.
+- CI fails if the fdroid APK contains `com/github/junrar` classes.
 
-1. **Drop RAR from the fdroid flavour (recommended, most likely accepted).**
-   Make junrar `playImplementation` only, move `vfs/RarEntryNode.kt` to
-   `app/src/play/`, and add a stub in `app/src/fdroid/` whose `fromFile()`
-   returns `null`. `FileListViewModel` refers to `RarEntryNode` in three
-   places. RAR files would still be *detected* by magic bytes (that code does
-   not use junrar), but could not be browsed. The fdroid listing text must
-   then stop mentioning RAR browsing. The README currently lists RAR, and the
-   Play description does not.
-2. **Keep junrar and ask for an anti-feature.** The `NonFreeDep` anti-feature
-   means "depends on other non-free *apps*", not bundled non-free code, so it
-   does not fit. The F-Droid main repo does not normally accept bundled
-   non-free libraries. Expect the merge request to be refused, or to be asked
-   for option 1. It is still possible to ask the reviewers first in the merge
-   request or on the F-Droid forum.
-3. **Replace junrar with a free RAR reader.** For example, libarchive's RAR
-   reader is BSD-licensed and clean-room, but it would need JNI/NDK work.
-   This keeps the feature in both builds but is a larger project.
-
-Until this is decided the fdroid build still contains junrar. Nothing was
-removed.
+Other file managers in F-Droid do the same: Amaze's recipe says "junrar and
+cloudrail are stubs", and Material Files builds without its `nonfree` code.
+A free RAR reader (for example libarchive's BSD-licensed one, via JNI) would
+bring the feature back to both builds, but that is a larger project.
 
 ## Other dependency notes
 
@@ -132,7 +118,7 @@ Do these steps yourself. F-Droid asks submitters to disclose AI assistance in
 the merge request. Say what is true: AI tools helped write code, and you are
 the author and maintainer.
 
-1. Decide the RAR question above and merge the result into `main`.
+1. Make sure `main` builds the fdroid flavour without junrar (see above).
 2. Tag a release that contains the fdroid flavour, for example `v1.2.3`.
    Bump `versionCode` first if Play already has the current one. Then update
    `versionName`, `versionCode`, `commit`, `CurrentVersion` and

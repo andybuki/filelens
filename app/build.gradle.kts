@@ -16,8 +16,8 @@ android {
         applicationId = "app.com.filelens"
         minSdk = 26
         targetSdk = 36
-        versionCode = 22
-        versionName = "1.2.3"
+        versionCode = 23
+        versionName = "1.2.4"
     }
 
     // Two distribution channels built from the same sources:
@@ -158,7 +158,9 @@ dependencies {
 
     implementation(libs.commons.compress)
     implementation(libs.xz)
-    implementation(libs.junrar)
+    // RAR browsing (junrar, UnRAR licence): Play build only. F-Droid does not
+    // accept the UnRAR licence; the fdroid flavour has a stub RarEntryNode.
+    "playImplementation"(libs.junrar)
 
     implementation(libs.commons.net)
     implementation(libs.jsch)

@@ -1,0 +1,9 @@
+FileLens 1.2.4
+
+• Ispeziona con FileLens: apri file da WhatsApp, Telegram, email o browser direttamente nell'ispettore con Condividi o Apri con.
+• Condividi senza posizione: FileLens rimuove la posizione GPS prima di condividere le foto.
+• Widget per la schermata Home: Cerca, Download, Immagini e File con un tocco.
+• Colori dello sfondo (Material You) su Android 12+.
+• La condivisione sicura rimuove più dati di posizione.
+
+Offline. Nessun account. Nessun tracciamento.

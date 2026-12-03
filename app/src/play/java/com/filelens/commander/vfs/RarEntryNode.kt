@@ -14,6 +14,9 @@ import java.io.InputStream
  * RAR4 format — RAR5 archives will fail to open. We walk the archive once
  * and inline small entries' bytes; larger entries are listable but
  * [openStream] returns null.
+ *
+ * Play build only: junrar is under the UnRAR licence, which F-Droid does not
+ * accept. The fdroid flavour has a stub in src/fdroid/ with [IS_SUPPORTED] false.
  */
 class RarEntryNode private constructor(
     override val name: String,
@@ -81,6 +84,9 @@ class RarEntryNode private constructor(
     }
 
     companion object {
+        /** RAR browsing is available in this build. */
+        const val IS_SUPPORTED = true
+
         const val MAX_INLINE_BYTES = 8L * 1024 * 1024
         const val MAX_ENTRIES = 50_000
 
