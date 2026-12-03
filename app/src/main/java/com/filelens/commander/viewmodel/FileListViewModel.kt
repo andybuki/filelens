@@ -412,7 +412,7 @@ class FileListViewModel @Inject constructor(
             }
             return true
         }
-        if (lowerName.endsWith(".rar")) {
+        if (lowerName.endsWith(".rar") && com.filelens.commander.vfs.RarEntryNode.IS_SUPPORTED) {
             viewModelScope.launch {
                 val archive = com.filelens.commander.vfs.RarEntryNode.fromFile(File(item.path), nodeStack.lastOrNull())
                 if (archive != null) navigateToNode(archive)

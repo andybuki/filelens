@@ -1,4 +1,4 @@
-FileLens 1.2.3
+FileLens 1.2.4
 
 • Mit FileLens prüfen: Dateien aus WhatsApp, Telegram, E-Mail oder Browser über Teilen oder Öffnen mit direkt im Inspektor öffnen.
 • Ohne Standort teilen: FileLens entfernt den GPS-Standort, bevor Fotos geteilt werden.

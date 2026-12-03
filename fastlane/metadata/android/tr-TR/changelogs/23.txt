@@ -1,0 +1,9 @@
+FileLens 1.2.4
+
+• FileLens ile incele: WhatsApp, Telegram, e-posta veya tarayıcıdaki dosyaları Paylaş ya da Birlikte aç ile doğrudan denetleyicide aç.
+• Konum olmadan paylaş: FileLens, fotoğrafları paylaşmadan önce GPS konumunu kaldırır.
+• Ana ekran widget'ı: Tek dokunuşla Arama, İndirilenler, Görseller ve Dosyalar.
+• Android 12+ için duvar kâğıdı renkleri (Material You).
+• Güvenli paylaşım artık daha fazla konum verisini kaldırıyor.
+
+Çevrimdışı. Hesap yok. İzleme yok.
