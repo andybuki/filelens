@@ -31,7 +31,7 @@ jobs:
 
       - name: Upload lint report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: lint-report
           path: |
@@ -57,7 +57,7 @@ jobs:
         run: ./gradlew assemblePlayDebug
 
       - name: Upload debug APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: debug-apk
           path: app/build/outputs/apk/play/debug/app-play-debug.apk
@@ -98,7 +98,7 @@ jobs:
         run: python3 fdroid/sync-fastlane.py --check
 
       - name: Upload F-Droid APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: fdroid-release-apk-unsigned
           path: app/build/outputs/apk/fdroid/release/app-fdroid-release-unsigned.apk
@@ -123,7 +123,7 @@ jobs:
 
       - name: Upload test report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-report
           path: |
