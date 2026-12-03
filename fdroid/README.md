@@ -3,7 +3,7 @@
 This folder holds what is needed to get FileLens into the main F-Droid
 repository. Nothing here has been submitted yet.
 
-- `metadata/app.com.filelens.yml`: draft build recipe for
+- `metadata/app.com.filelens.yml`: build recipe for
   [fdroiddata](https://gitlab.com/fdroid/fdroiddata).
 - `sync-fastlane.py`: generates the F-Droid store listing in
   `fastlane/metadata/android/` from the Play listing.
@@ -135,7 +135,8 @@ the author and maintainer.
 1. Decide the RAR question above and merge the result into `main`.
 2. Tag a release that contains the fdroid flavour, for example `v1.2.3`.
    Bump `versionCode` first if Play already has the current one. Then update
-   `versionName`, `versionCode`, `commit`, `CurrentVersion` and
+   `versionName`, `versionCode`, `commit` (the tag's full commit hash; fdroiddata
+   does not accept a tag name there), `CurrentVersion` and
    `CurrentVersionCode` in `metadata/app.com.filelens.yml`. Existing tags
    (`v1.0.2`) predate the flavour and will not build. `UpdateCheckMode: Tags
    ^v[0-9.]+$` and `AutoUpdateMode: Version` make F-Droid pick up later `vX.Y.Z`
@@ -143,7 +144,8 @@ the author and maintainer.
    increases.
 3. Fork https://gitlab.com/fdroid/fdroiddata on GitLab and clone your fork.
 4. Copy `fdroid/metadata/app.com.filelens.yml` to `metadata/app.com.filelens.yml`
-   in the fork (drop the comment header if you like).
+   in the fork unchanged. It has no comment header on purpose: the fdroiddata
+   CI runs `fdroid rewritemeta` and fails on any formatting difference.
 5. Optionally check it locally with fdroidserver installed
    (`pip install fdroidserver`):
 
