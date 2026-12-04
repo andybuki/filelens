@@ -405,7 +405,7 @@ fun SettingsScreen(
             SettingsCard {
                 VersionRow(
                     appName = stringResource(R.string.settings_about_app_name),
-                    currentVersion = stringResource(R.string.settings_about_version)
+                    currentVersion = stringResource(R.string.settings_about_version, installedVersionName())
                 )
                 Divider()
                 PrivacyPromiseBlock()
@@ -1068,5 +1068,16 @@ private fun <T> SegmentRow(
                 )
             }
         }
+    }
+}
+
+/** The versionName of the installed build, so the About section never goes stale. */
+@Composable
+private fun installedVersionName(): String {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    return remember(context) {
+        runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
+            .getOrNull()
+            .orEmpty()
     }
 }
