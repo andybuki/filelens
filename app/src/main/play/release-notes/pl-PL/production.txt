@@ -1,9 +1,7 @@
-FileLens 1.2.4
+FileLens 1.2.5
 
-• Sprawdź w FileLens: otwieraj pliki z WhatsAppa, Telegrama, poczty lub przeglądarki prosto w inspektorze przez Udostępnij lub Otwórz za pomocą.
-• Udostępnij bez lokalizacji: FileLens usuwa lokalizację GPS przed udostępnieniem zdjęć.
-• Widżet na ekran główny: Wyszukiwanie, Pobrane, Obrazy i Pliki jednym dotknięciem.
-• Kolory tapety (Material You) na Androidzie 12+.
-• Bezpieczne udostępnianie usuwa więcej danych o lokalizacji.
+• Aplikacja na Androida udająca zdjęcie lub dokument (na przykład wedding_invitation.jpg) jest teraz oznaczana jako niebezpieczna i otrzymuje wysoki poziom ryzyka.
+• Wykrywa podwójne rozszerzenia, takie jak faktura.pdf.apk, oraz ukryte znaki, które odwracają koniec nazwy pliku.
+• Pliki Word, Excel, PowerPoint i EPUB są rozpoznawane po zawartości, a nie tylko po nazwie.
 
 Offline. Bez kont. Bez śledzenia.

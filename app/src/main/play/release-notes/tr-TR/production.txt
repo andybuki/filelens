@@ -1,9 +1,7 @@
-FileLens 1.2.4
+FileLens 1.2.5
 
-• FileLens ile incele: WhatsApp, Telegram, e-posta veya tarayıcıdaki dosyaları Paylaş ya da Birlikte aç ile doğrudan denetleyicide aç.
-• Konum olmadan paylaş: FileLens, fotoğrafları paylaşmadan önce GPS konumunu kaldırır.
-• Ana ekran widget'ı: Tek dokunuşla Arama, İndirilenler, Görseller ve Dosyalar.
-• Android 12+ için duvar kâğıdı renkleri (Material You).
-• Güvenli paylaşım artık daha fazla konum verisini kaldırıyor.
+• Fotoğraf veya belge kılığındaki bir Android uygulaması (örneğin wedding_invitation.jpg) artık tehlikeli olarak işaretlenir ve yüksek risk puanı alır.
+• fatura.pdf.apk gibi çift uzantıları ve dosya adının sonunu ters çeviren gizli karakterleri yakalar.
+• Word, Excel, PowerPoint ve EPUB dosyaları yalnızca adlarına göre değil, içeriklerine göre tanınır.
 
 Çevrimdışı. Hesap yok. İzleme yok.

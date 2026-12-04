@@ -20,6 +20,11 @@ class TrustScoreUseCase @Inject constructor() {
         if (detection != null && detection.confidence < 0.3f && detection.detectedType == "Unknown") {
             score -= 5
         }
+        // A file that lies about being an app is high risk on its own, however
+        // clean the rest of it looks.
+        if (result.risks.any { it.id in DISGUISE_RISK_IDS }) {
+            score = minOf(score, DISGUISE_SCORE_CAP)
+        }
         score = score.coerceIn(0, 100)
 
         val level = when {
@@ -36,6 +41,11 @@ class TrustScoreUseCase @Inject constructor() {
             .ifEmpty { listOf("No risks detected.") }
 
         return TrustScore(level = level, numericScore = score, topReasons = reasons)
+    }
+
+    companion object {
+        val DISGUISE_RISK_IDS = setOf("disguised-executable", "double-extension", "filename-bidi")
+        const val DISGUISE_SCORE_CAP = 20
     }
 
     private fun weightFor(risk: RiskItem): Int = when (risk.severity) {

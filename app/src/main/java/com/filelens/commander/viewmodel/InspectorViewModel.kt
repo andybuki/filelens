@@ -193,12 +193,7 @@ class InspectorViewModel @Inject constructor(
             }
 
             val risksWithDetection = buildList {
-                if (detection.extensionMismatch) {
-                    add(com.filelens.commander.domain.model.Risks.extensionMismatch(
-                        detection.declaredExtension,
-                        detection.detectedType
-                    ))
-                }
+                addAll(com.filelens.commander.detector.FileNameRisks.check(item.name, detection))
                 addAll(result.risks)
             }
 

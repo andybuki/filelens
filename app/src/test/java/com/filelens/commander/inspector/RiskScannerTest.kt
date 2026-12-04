@@ -1,6 +1,8 @@
 package com.filelens.commander.inspector
 
 import com.filelens.commander.detector.MagicBytesDetector
+import com.filelens.commander.domain.model.FileCategory
+import com.filelens.commander.domain.model.RiskSeverity
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -62,6 +64,72 @@ class RiskScannerTest {
         }
         val risks = scanner.scanFile(disguised).map { it.id }
         assertTrue("expected extension-mismatch in $risks", risks.contains("extension-mismatch"))
+    }
+
+    private fun writeFakeApk(file: File) = writeZip(file) { zos ->
+        zos.putNextEntry(ZipEntry("AndroidManifest.xml"))
+        zos.write(ByteArray(32))
+        zos.closeEntry()
+        zos.putNextEntry(ZipEntry("classes.dex"))
+        zos.write("dex\n035\u0000".toByteArray())
+        zos.closeEntry()
+        zos.putNextEntry(ZipEntry("assets/inner.zip"))
+        zos.write(ByteArray(8))
+        zos.closeEntry()
+    }
+
+    @Test fun apkRenamedToJpgIsDangerous() = runBlocking {
+        val fake = tmp.newFile("wedding_invitation.jpg")
+        writeFakeApk(fake)
+        val risks = scanner.scanFile(fake)
+        val disguised = risks.single { it.id == "disguised-executable" }
+        assertEquals(RiskSeverity.DANGER, disguised.severity)
+        assertTrue(disguised.title.contains(MagicBytesDetector.APK_TYPE))
+        assertFalse(risks.any { it.id == "extension-mismatch" })
+    }
+
+    @Test fun apkWithApkExtensionIsNotAMismatch() = runBlocking {
+        val apk = tmp.newFile("app.apk")
+        writeFakeApk(apk)
+        val detection = MagicBytesDetector().detect(apk)
+        assertEquals(MagicBytesDetector.APK_TYPE, detection.detectedType)
+        assertEquals(FileCategory.APK, detection.category)
+        assertFalse(detection.extensionMismatch)
+        assertFalse(scanner.scanFile(apk).any { it.id == "disguised-executable" })
+    }
+
+    @Test fun doubleExtensionOnApkIsDangerous() = runBlocking {
+        val apk = tmp.newFile("bill.pdf.apk")
+        writeFakeApk(apk)
+        val risks = scanner.scanFile(apk).map { it.id }
+        assertTrue("expected double-extension in $risks", risks.contains("double-extension"))
+    }
+
+    @Test fun rightToLeftOverrideInNameIsDangerous() = runBlocking {
+        // Displays as "invitationkpa.jpg".
+        val apk = tmp.newFile("invitation" + Char(0x202E) + "gpj.apk")
+        writeFakeApk(apk)
+        val risks = scanner.scanFile(apk).map { it.id }
+        assertTrue("expected filename-bidi in $risks", risks.contains("filename-bidi"))
+    }
+
+    @Test fun ordinaryDottedNameIsNotADoubleExtension() = runBlocking {
+        // A document name with a dot in it, not a program: no double-extension warning.
+        val notes = tmp.newFile("minutes.pdf.txt")
+        notes.writeText("plain notes\n")
+        val risks = scanner.scanFile(notes).map { it.id }
+        assertFalse(risks.any { it in setOf("double-extension", "filename-bidi", "disguised-executable") })
+    }
+
+    @Test fun docxRenamedToZipIsOnlyAWarning() = runBlocking {
+        val docx = tmp.newFile("report.zip")
+        writeZip(docx) { zos ->
+            zos.putNextEntry(ZipEntry("word/document.xml"))
+            zos.write("<doc/>".toByteArray())
+            zos.closeEntry()
+        }
+        val risks = scanner.scanFile(docx)
+        assertEquals(RiskSeverity.WARNING, risks.single { it.id == "extension-mismatch" }.severity)
     }
 
     @Test fun textFileWithApiKeyReportsSecretsRisk() = runBlocking {
