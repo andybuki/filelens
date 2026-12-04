@@ -1,0 +1,7 @@
+FileLens 1.2.5
+
+• 伪装成照片或文档的 Android 应用（例如 wedding_invitation.jpg）现在会被标记为危险，并给出高风险评分。
+• 识别 bill.pdf.apk 这类双重扩展名，以及会颠倒文件名结尾的隐藏字符。
+• Word、Excel、PowerPoint 和 EPUB 文件按内容识别，而不仅仅看文件名。
+
+离线使用。无需账号。无跟踪。

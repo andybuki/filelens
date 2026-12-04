@@ -1,0 +1,7 @@
+FileLens 1.2.5
+
+• An Android app disguised as a photo or document (for example wedding_invitation.jpg) is now flagged as dangerous and gets a high-risk score.
+• Catches double extensions such as bill.pdf.apk and hidden characters that reverse the end of a file name.
+• Word, Excel, PowerPoint and EPUB files are recognised by their content, not only by their name.
+
+Offline. No accounts. No tracking.

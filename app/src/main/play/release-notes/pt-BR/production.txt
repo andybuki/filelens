@@ -1,9 +1,7 @@
-FileLens 1.2.4
+FileLens 1.2.5
 
-• Inspecionar com o FileLens: abra arquivos do WhatsApp, Telegram, e-mail ou navegador direto no inspetor via Compartilhar ou Abrir com.
-• Compartilhar sem localização: o FileLens remove a localização GPS antes de compartilhar fotos.
-• Widget da tela inicial: Pesquisa, Downloads, Imagens e Arquivos com um toque.
-• Cores do plano de fundo (Material You) no Android 12+.
-• O compartilhamento seguro remove mais dados de localização.
+• Um app Android disfarçado de foto ou documento (por exemplo, wedding_invitation.jpg) agora é marcado como perigoso e recebe nível de risco alto.
+• Detecta extensões duplas como boleto.pdf.apk e caracteres ocultos que invertem o final do nome de um arquivo.
+• Arquivos do Word, Excel, PowerPoint e EPUB são reconhecidos pelo conteúdo, não só pelo nome.
 
 Offline. Sem contas. Sem rastreamento.

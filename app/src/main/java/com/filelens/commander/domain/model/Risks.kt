@@ -18,6 +18,48 @@ object Risks {
         learnMoreKey = "extension-mismatch"
     )
 
+    /** An app or program whose name pretends to be something harmless, e.g. an APK named invitation.jpg. */
+    fun disguisedExecutable(declaredExtension: String, detectedType: String): RiskItem = RiskItem(
+        id = "disguised-executable",
+        severity = RiskSeverity.DANGER,
+        category = RiskCategory.INTEGRITY,
+        title = "This .$declaredExtension is really: $detectedType",
+        description = "The name says .$declaredExtension, but the content is $detectedType. Opening it can install or run a program.",
+        whyItMatters = "Scam messages send apps disguised as photos, invitations or bills. Once installed, such apps can read SMS codes and take over bank or messenger accounts.",
+        recommendedAction = "Do not open or install it. Ask the sender how they made it, or delete it.",
+        evidence = mapOf(
+            "Declared extension" to ".$declaredExtension",
+            "Detected type" to detectedType
+        ),
+        detector = "MagicBytesDetector",
+        learnMoreKey = "disguised-executable"
+    )
+
+    fun doubleExtension(innerExtension: String, extension: String): RiskItem = RiskItem(
+        id = "double-extension",
+        severity = RiskSeverity.DANGER,
+        category = RiskCategory.INTEGRITY,
+        title = "Double extension: .$innerExtension.$extension",
+        description = "The name ends in .$innerExtension.$extension. Phones and PCs often hide the last ending, so this looks like a .$innerExtension file.",
+        whyItMatters = "Hiding a program behind a second, harmless-looking extension is a common trick in scam messages.",
+        recommendedAction = "Do not open it. Delete it unless you trust the sender completely.",
+        evidence = mapOf("Extensions" to ".$innerExtension.$extension"),
+        detector = "FileNameCheck",
+        learnMoreKey = "double-extension"
+    )
+
+    fun hiddenNameCharacters(): RiskItem = RiskItem(
+        id = "filename-bidi",
+        severity = RiskSeverity.DANGER,
+        category = RiskCategory.INTEGRITY,
+        title = "The file name hides its real ending",
+        description = "The name contains invisible right-to-left control characters.",
+        whyItMatters = "These characters reverse part of the name on screen, so for example \"gpj.apk\" is shown as \"kpa.jpg\" and an app looks like a photo.",
+        recommendedAction = "Do not open it. Delete it unless you trust the sender completely.",
+        detector = "FileNameCheck",
+        learnMoreKey = "filename-bidi"
+    )
+
     fun exifGps(latitude: Double, longitude: Double): RiskItem = RiskItem(
         id = "exif-gps",
         severity = RiskSeverity.WARNING,
@@ -353,6 +395,9 @@ object Risks {
 object RiskLearnMore {
     private val entries = mapOf(
         "extension-mismatch" to "File types are recognised by their magic bytes (the first few bytes of the file), not just by their extension. When the two disagree, the extension may have been changed to disguise the file's real nature — for example a .jpg that is actually a Windows executable.",
+        "disguised-executable" to "The real type is read from the file's content: an APK is a ZIP archive with an Android manifest and app code inside, a Windows program starts with the bytes MZ. Renaming such a file to .jpg or .pdf does not change what it does when opened. Android asks you to install an app, never a photo or a document.",
+        "double-extension" to "Only the last extension decides how a file is opened. In invitation.pdf.apk the .pdf is just part of the name, and when the end is cut off in a chat the file looks like a PDF.",
+        "filename-bidi" to "Unicode right-to-left override characters (such as U+202E) exist for Arabic and Hebrew text. In a file name they flip what follows, so invitation[U+202E]gpj.apk is displayed as invitationkpa.jpg.",
         "exif-gps" to "Phone cameras embed GPS coordinates inside the JPEG/HEIC file by default. The location stays inside the file as it is forwarded, uploaded, or backed up — even after the photo is renamed or cropped.",
         "exif-author" to "EXIF tags such as Artist, Copyright, and Software identify the creator and the tool used. Removing them before sharing avoids leaking personal or device-identifying information.",
         "pdf-javascript" to "PDF supports embedded JavaScript that runs inside the reader. Historically this has been abused for phishing dialogs, data exfiltration, and reader exploits.",

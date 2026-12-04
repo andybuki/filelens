@@ -1,5 +1,6 @@
 package com.filelens.commander.inspector
 
+import com.filelens.commander.detector.FileNameRisks
 import com.filelens.commander.detector.MagicBytesDetector
 import com.filelens.commander.domain.model.FileCategory
 import com.filelens.commander.domain.model.RiskItem
@@ -22,9 +23,7 @@ class RiskScanner @Inject constructor(
 
         val detection = magicBytesDetector.detect(file)
 
-        if (detection.extensionMismatch) {
-            risks.add(Risks.extensionMismatch(detection.declaredExtension, detection.detectedType))
-        }
+        risks.addAll(FileNameRisks.check(file.name, detection))
 
         when (detection.category) {
             FileCategory.IMAGE -> scanImage(file, risks)

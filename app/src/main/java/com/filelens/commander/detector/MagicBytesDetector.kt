@@ -20,6 +20,15 @@ data class DetectionResult(
 @Singleton
 class MagicBytesDetector @Inject constructor() {
 
+    companion object {
+        const val APK_TYPE = "Android app (APK)"
+
+        private val APK_KIND = ZipKind(
+            APK_TYPE, FileCategory.APK, "application/vnd.android.package-archive",
+            setOf("apk", "apks", "xapk", "apkm")
+        )
+    }
+
     private data class Signature(
         val bytes: ByteArray,
         val offset: Int = 0,
@@ -130,6 +139,23 @@ class MagicBytesDetector @Inject constructor() {
 
         for (sig in signatures) {
             if (matchesSignature(header, sig)) {
+                // APK, Office, EPUB and JAR all start with the ZIP signature, so the
+                // entry names decide what the file really is, not its extension.
+                if (sig.typeName == "ZIP") {
+                    sniffZip(file)?.let { kind ->
+                        val matches = extension in kind.extensions
+                        return@withContext DetectionResult(
+                            detectedType = kind.typeName,
+                            // An APK is always inspected as an app. A renamed document is
+                            // inspected as an archive: its inspectors pick a parser by extension.
+                            category = if (matches || kind.category == FileCategory.APK) kind.category else FileCategory.ARCHIVE,
+                            mimeType = kind.mimeType,
+                            confidence = 0.98f,
+                            extensionMismatch = extension.isNotEmpty() && !matches,
+                            declaredExtension = extension
+                        )
+                    }
+                }
                 val mismatch = extension.isNotEmpty() && extension !in sig.extensions
                 val actualCategory = refineCategory(file, sig, extension)
                 return@withContext DetectionResult(
@@ -302,6 +328,44 @@ class MagicBytesDetector @Inject constructor() {
         } catch (_: Exception) {
             null
         }
+    }
+
+    private data class ZipKind(
+        val typeName: String,
+        val category: FileCategory,
+        val mimeType: String,
+        val extensions: Set<String>
+    )
+
+    /**
+     * Identifies a ZIP-based format from its central directory. Returns null for
+     * a plain ZIP or when the archive can't be read, so the caller falls back to
+     * the generic ZIP result.
+     */
+    private fun sniffZip(file: File): ZipKind? = try {
+        java.util.zip.ZipFile(file).use { zip ->
+            val names = HashSet<String>()
+            val entries = zip.entries()
+            while (entries.hasMoreElements()) names.add(entries.nextElement().name)
+            val rootDex = names.any { !it.contains('/') && it.startsWith("classes") && it.endsWith(".dex") }
+            when {
+                "AndroidManifest.xml" in names && (rootDex || "resources.arsc" in names) -> APK_KIND
+                "word/document.xml" in names -> ZipKind("Word document (DOCX)", FileCategory.DOCUMENT,
+                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                    setOf("docx", "docm", "dotx", "dotm"))
+                "xl/workbook.xml" in names -> ZipKind("Excel workbook (XLSX)", FileCategory.SPREADSHEET,
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    setOf("xlsx", "xlsm", "xltx", "xltm"))
+                "ppt/presentation.xml" in names -> ZipKind("PowerPoint presentation (PPTX)", FileCategory.PRESENTATION,
+                    "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                    setOf("pptx", "pptm", "potx", "potm", "ppsx", "ppsm"))
+                "mimetype" in names && "META-INF/container.xml" in names -> ZipKind("EPUB", FileCategory.DOCUMENT,
+                    "application/epub+zip", setOf("epub"))
+                else -> null
+            }
+        }
+    } catch (_: Exception) {
+        null
     }
 
     private data class Quad<A, B, C, D>(val a: A, val b: B, val c: C, val d: D)

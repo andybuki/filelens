@@ -1,0 +1,7 @@
+FileLens 1.2.5
+
+• Aplikacja na Androida udająca zdjęcie lub dokument (na przykład wedding_invitation.jpg) jest teraz oznaczana jako niebezpieczna i otrzymuje wysoki poziom ryzyka.
+• Wykrywa podwójne rozszerzenia, takie jak faktura.pdf.apk, oraz ukryte znaki, które odwracają koniec nazwy pliku.
+• Pliki Word, Excel, PowerPoint i EPUB są rozpoznawane po zawartości, a nie tylko po nazwie.
+
+Offline. Bez kont. Bez śledzenia.

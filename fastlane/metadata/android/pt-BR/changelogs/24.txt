@@ -1,0 +1,7 @@
+FileLens 1.2.5
+
+• Um app Android disfarçado de foto ou documento (por exemplo, wedding_invitation.jpg) agora é marcado como perigoso e recebe nível de risco alto.
+• Detecta extensões duplas como boleto.pdf.apk e caracteres ocultos que invertem o final do nome de um arquivo.
+• Arquivos do Word, Excel, PowerPoint e EPUB são reconhecidos pelo conteúdo, não só pelo nome.
+
+Offline. Sem contas. Sem rastreamento.
