@@ -5,35 +5,25 @@
       "raw": "fake-extension.png",
       "title": "That WhatsApp \"photo\" is really an app",
       "subtitle": "See the real file type before you open it",
-      "offset": 0,
-      "todo": "Inspector on an APK renamed to wedding_invitation.jpg, opened via WhatsApp → Share → Inspect with FileLens. Mismatch danger card visible."
+      "offset": 0
     },
     {
       "raw": "gps-risk.png",
       "title": "Your photos reveal where you live",
       "subtitle": "FileLens finds hidden GPS location before you share",
-      "offset": 0,
-      "todo": "Inspector > Risks tab on a holiday photo that has GPS. Danger card 'GPS location' visible."
+      "offset": 0
     },
     {
       "raw": "safe-share.png",
       "title": "Share without the location",
       "subtitle": "One tap strips GPS, camera and author data",
-      "offset": 0,
-      "todo": "Safe Share / 'Share cleaned copy' result on the same photo, showing what was removed."
-    },
-    {
-      "raw": "inspector-trusted.png",
-      "title": "Is this file safe?",
-      "subtitle": "A local trust score explains it before you open",
       "offset": 0
     },
     {
       "raw": "archive.png",
-      "title": "Peek inside without opening",
-      "subtitle": "Browse ZIP and APK files without extracting",
-      "offset": 0,
-      "todo": "Browsing inside an .apk or .zip: AndroidManifest.xml, classes.dex, META-INF/ in the list."
+      "title": "Look inside before you open",
+      "subtitle": "Browse APK and ZIP contents without installing or extracting",
+      "offset": 0
     },
     {
       "raw": "home.png",
@@ -45,7 +35,7 @@
       "raw": "privacy-promise.png",
       "title": "No ads. No trackers.",
       "subtitle": "Everything runs offline on your device",
-      "offset": 0.42
+      "offset": 1
     },
     {
       "raw": "storage.png",
