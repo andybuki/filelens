@@ -12,8 +12,9 @@ import com.filelens.commander.domain.model.Risks
  */
 object FileNameRisks {
 
-    /** Unicode bidi embedding/override (U+202A–U+202E) and isolate (U+2066–U+2069) controls. */
-    private val BIDI_CONTROLS = Regex("[‪-‮⁦-⁩]")
+    /** Unicode bidi embedding/override (U+202A to U+202E) and isolate (U+2066 to U+2069) controls. */
+    private fun isBidiControl(c: Char): Boolean =
+        c.code in 0x202A..0x202E || c.code in 0x2066..0x2069
 
     private val PROGRAM_CATEGORIES = setOf(FileCategory.APK, FileCategory.EXECUTABLE)
 
@@ -29,7 +30,7 @@ object FileNameRisks {
     )
 
     fun check(fileName: String, detection: DetectionResult): List<RiskItem> = buildList {
-        val clean = fileName.replace(BIDI_CONTROLS, "")
+        val clean = fileName.filterNot(::isBidiControl)
         if (clean != fileName) add(Risks.hiddenNameCharacters())
 
         val isProgram = detection.category in PROGRAM_CATEGORIES

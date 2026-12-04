@@ -107,7 +107,7 @@ class RiskScannerTest {
 
     @Test fun rightToLeftOverrideInNameIsDangerous() = runBlocking {
         // Displays as "invitationkpa.jpg".
-        val apk = tmp.newFile("invitation\u202Egpj.apk")
+        val apk = tmp.newFile("invitation" + Char(0x202E) + "gpj.apk")
         writeFakeApk(apk)
         val risks = scanner.scanFile(apk).map { it.id }
         assertTrue("expected filename-bidi in $risks", risks.contains("filename-bidi"))
