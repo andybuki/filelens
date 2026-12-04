@@ -168,6 +168,7 @@ dependencies {
     implementation(libs.androidx.security.crypto)
     implementation(libs.androidx.biometric)
     implementation(libs.androidx.appcompat)
+    implementation(libs.play.review.ktx)
     // PDF metadata stripping for Safe Share (Apache-2.0). Bouncy Castle is only
     // needed for encrypted/signed PDFs, which CleanCopyUseCase refuses; smbj
     // already brings bcprov-jdk18on, and the jdk15to18 flavour would clash.
