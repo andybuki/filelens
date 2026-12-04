@@ -1,47 +1,42 @@
-Your photos carry hidden GPS location. Your documents keep author names, tracked changes and hidden sheets. Downloads can hide an app behind a .jpg name. FileLens shows you what is inside any file before you open or share it, and removes the hidden data with one tap.
+Got a "wedding invitation" or a "photo" on WhatsApp? It might be an Android app in disguise. Sending a photo or a PDF? It can carry your exact location, your name and your company. FileLens shows you what a file really is and what it reveals, before you open or share it, and shares a cleaned copy with one tap.
 
-It is also a complete file manager: no ads, no trackers, no accounts, and a free dark theme. Everything runs offline on your device.
+It is also a complete file manager: no ads, no trackers, no account. Everything runs offline on your device.
 
-WHY PEOPLE SWITCH TO FILELENS
-• No ads and no tracking vendors. Nothing to opt out of.
-• No data collected, as declared in Play's Data safety section.
-• Free dark theme, no premium needed.
-• Deleted files go to a recoverable recycle bin first.
+CHECK A FILE BEFORE YOU OPEN IT
+• In WhatsApp, Telegram, Gmail or your browser, tap Share → Inspect with FileLens. Nothing is opened or installed.
+• Reads the real file type from its first bytes: an APK named invitation.jpg is flagged.
+• Catches double extensions (bill.pdf.apk) and hidden right-to-left characters that make ".apk" look like ".jpg".
+• Explains each risk: JavaScript and embedded files in PDFs, macros and hidden sheets in Office files, permissions and trackers in APKs.
+• A local trust score lists the top reasons. It is a heuristic that explains what it found, not an antivirus.
 
-FILE MANAGER
-• Dual-pane Commander Mode on tablets and Samsung DeX. Single pane on phones.
-• Copy, move, rename, delete with undo. Soft-delete to recoverable trash.
-• Batch rename with patterns, find/replace, and regular expressions.
-• Compare two files: text diff, JSON/XML structural diff, image side-by-side.
-• Compare and sync two folders. Find duplicates by SHA-256.
-• Full keyboard support with customizable Norton Commander F-key shortcuts.
-• Verify downloads against a pasted SHA-256 or MD5 hash.
-
-SECURITY INSPECTOR
-• Magic-bytes detection catches extension mismatches — that .jpg might be an executable.
-• Risk badges flag GPS data in photos, JavaScript in PDFs, macros in Office files, active content in archives.
-• Local trust score shows the top reasons a file might be risky.
-• APK inspector: permissions, signatures, debug flags, trackers, native libraries.
+SHARE WITHOUT LEAKING
+• "Share without location" appears in Android's share menu: send photos from your gallery without the GPS position.
+• Safe Share removes the author, company, editing app and dates from PDF, Word, Excel and PowerPoint files, and camera and location data from photos.
+• You share a cleaned copy; the original stays untouched. If cleaning fails, you get an error instead of a file that still contains the data.
+• Batch privacy audit: scan a whole folder and export cleaned copies as ZIP.
 
 DEEP FILE PREVIEW
-• Images: EXIF data including GPS, camera model, dates.
-• Documents: DOCX, XLSX, PPTX with revision history, hidden sheets, external links.
+• Images: EXIF data including GPS, camera model and dates.
+• Documents: DOCX, XLSX, PPTX with revision history, comments, hidden sheets and external links.
 • PDFs: page thumbnails, JavaScript detection, embedded files, encryption status.
-• Archives: browse ZIP, JAR, APK, TAR, EPUB contents without extracting.
-• Audio/Video: tags, codec, duration, album art, video thumbnails.
-• Code & Config: syntax-highlighted preview with secrets scan for JSON, XML, YAML, .env files.
-• SQLite: schema browser, table viewer, read-only query tool.
+• Archives: browse ZIP, 7z, TAR, APK and EPUB contents without extracting.
+• Audio and video: tags, codec, duration, album art, thumbnails.
+• Code and config: syntax highlighting and a secrets scan for JSON, XML, YAML and .env files.
+• SQLite: schema browser, table viewer, read-only queries.
 • Binary: hex viewer, entropy analysis, file header detection.
 
-PRIVACY PROTECTION
-• Strip EXIF, OOXML, and PDF metadata before sharing — no location leaks.
-• Share cleaned copies with one tap.
-• Batch privacy audit: scan entire folders and export cleaned copies as ZIP.
-• Generate inspection reports in Markdown or JSON.
+FILE MANAGER
+• Dual-pane Commander Mode on tablets and Samsung DeX, single pane on phones.
+• Copy, move, rename and delete with undo. Deleted files go to a recycle bin first.
+• Batch rename with patterns, find/replace and regular expressions.
+• Compare two files (text, JSON/XML structure, images side by side), compare and sync folders, find duplicates by SHA-256.
+• Verify downloads against a SHA-256 or MD5 hash.
+• FTP, SFTP and SMB, a hidden vault, and full keyboard support with Norton Commander F-key shortcuts.
 
-OFFLINE & PRIVATE
-• No accounts required. No analytics beyond crash reporting.
-• No network calls during normal use — everything runs on your device.
-• Settings and bookmarks backed up to a local JSON file you control.
+PRIVATE BY DESIGN
+• No ads, no analytics, no tracking SDKs, no account. No data collected, as declared in Play's Data safety section.
+• No network use except the FTP, SFTP or SMB servers you add yourself.
+• Free dark theme and Material You, 15 languages.
+• Open source under GPL-3.0: github.com/andybuki/filelens
 
-Perfect for security-conscious users, journalists, sysadmins, developers, and anyone who wants to understand what's inside their files before sharing them.
+For anyone who receives files from chats and email, and for journalists, sysadmins and developers who want to know what is inside a file before they trust it.
