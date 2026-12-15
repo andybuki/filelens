@@ -6,6 +6,8 @@
 
 **A file manager for Android that shows you what's inside a file before you open or share it.**
 
+Website: **https://filelens.net**
+
 [![Android CI](https://github.com/andybuki/filelens/actions/workflows/android-ci.yml/badge.svg)](https://github.com/andybuki/filelens/actions/workflows/android-ci.yml)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-7C2FCC.svg)](LICENSE)
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84.svg)](#build-from-source)
@@ -59,7 +61,7 @@ and changed only on your device; network access is used only for remote
 servers you add yourself. See the [privacy policy](PRIVACY_POLICY.md).
 
 There is also a browser version of the photo and fake-file check:
-[FileLens Check](https://andybuki.github.io/filelens-check/) ([source](https://github.com/andybuki/filelens-check)).
+[FileLens Check](https://check.filelens.net/) ([source](https://github.com/andybuki/filelens-check)).
 
 ## Build from source
 
