@@ -14,6 +14,7 @@
     <string name="action_save">حفظ</string>
     <string name="action_create">إنشاء</string>
     <string name="action_delete">حذف</string>
+    <string name="action_share">مشاركة</string>
     <string name="action_rename">إعادة التسمية</string>
     <string name="action_copy">نسخ</string>
     <string name="action_move">نقل</string>

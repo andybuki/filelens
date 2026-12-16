@@ -14,6 +14,7 @@
     <string name="action_save">Speichern</string>
     <string name="action_create">Erstellen</string>
     <string name="action_delete">Löschen</string>
+    <string name="action_share">Teilen</string>
     <string name="action_rename">Umbenennen</string>
     <string name="action_copy">Kopieren</string>
     <string name="action_move">Verschieben</string>

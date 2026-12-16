@@ -14,6 +14,7 @@
     <string name="action_save">Salvar</string>
     <string name="action_create">Criar</string>
     <string name="action_delete">Excluir</string>
+    <string name="action_share">Compartilhar</string>
     <string name="action_rename">Renomear</string>
     <string name="action_copy">Copiar</string>
     <string name="action_move">Mover</string>

@@ -14,6 +14,7 @@
     <string name="action_save">Zapisz</string>
     <string name="action_create">Utwórz</string>
     <string name="action_delete">Usuń</string>
+    <string name="action_share">Udostępnij</string>
     <string name="action_rename">Zmień nazwę</string>
     <string name="action_copy">Kopiuj</string>
     <string name="action_move">Przenieś</string>

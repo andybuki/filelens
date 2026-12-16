@@ -47,6 +47,7 @@ import app.com.filelens.R
 import androidx.core.content.FileProvider
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.filelens.commander.ui.util.ShareFiles
 import com.filelens.commander.ui.components.BatchScanDialog
 import com.filelens.commander.ui.components.FolderDashboardDialog
 import com.filelens.commander.ui.components.CommanderToolbar
@@ -627,6 +628,10 @@ private fun CompactLayout(
         commanderViewModel.moveSelectedToVault { fileListViewModel.refresh() }
     }
     val triggerSingleRename = { commanderViewModel.showDialog(DialogType.RENAME) }
+    val canShareSelection = canMoveToVault && !fileListState.isRemote
+    val canDeleteSelection = selectedItems.isNotEmpty() && !fileListState.isRemote
+    val shareContext = LocalContext.current
+    val triggerShare = { ShareFiles.share(shareContext, selectedItems.map { it.path }); Unit }
 
     var batchRenameTargetsCompact by remember { mutableStateOf<List<String>>(emptyList()) }
     if (batchRenameTargetsCompact.isNotEmpty()) {
@@ -707,11 +712,15 @@ private fun CompactLayout(
                 canSingleRename = canSingleRename,
                 canBatchRename = canBatchRename,
                 canMoveToVault = canMoveToVault,
+                canShareSelection = canShareSelection,
+                canDeleteSelection = canDeleteSelection,
                 onClearSelection = { commanderViewModel.clearSelection() },
                 onCompareSelection = triggerCompare,
                 onSingleRenameSelection = triggerSingleRename,
                 onBatchRenameSelection = triggerBatchRename,
                 onMoveToVaultSelection = triggerMoveToVault,
+                onShareSelection = triggerShare,
+                onDeleteSelection = onRequestDelete,
                 onNavigateUp = { fileListViewModel.navigateUp() },
                 onSortChanged = { fileListViewModel.setSortOrder(it) },
                 onToggleHidden = { fileListViewModel.toggleHiddenFiles() },
@@ -820,6 +829,11 @@ private fun ExpandedLayout(
         }
     }
     val triggerSingleRename = { commanderViewModel.showDialog(DialogType.RENAME) }
+    val activeIsRemote = if (activeLeft) fileListState.isRemote else rightState.isRemote
+    val canShareSelection = canMoveToVault && !activeIsRemote
+    val canDeleteSelection = selectedItems.isNotEmpty() && !activeIsRemote
+    val shareContext = LocalContext.current
+    val triggerShare = { ShareFiles.share(shareContext, selectedItems.map { it.path }); Unit }
 
     var batchRenameTargetsExpanded by remember { mutableStateOf<List<String>>(emptyList()) }
     if (batchRenameTargetsExpanded.isNotEmpty()) {
@@ -867,11 +881,15 @@ private fun ExpandedLayout(
                 canSingleRename = canSingleRename && activeLeft,
                 canBatchRename = canBatchRename && activeLeft,
                 canMoveToVault = canMoveToVault && activeLeft,
+                canShareSelection = canShareSelection && activeLeft,
+                canDeleteSelection = canDeleteSelection && activeLeft,
                 onClearSelection = { commanderViewModel.clearSelection() },
                 onCompareSelection = triggerCompare,
                 onSingleRenameSelection = triggerSingleRename,
                 onBatchRenameSelection = triggerBatchRename,
                 onMoveToVaultSelection = triggerMoveToVault,
+                onShareSelection = triggerShare,
+                onDeleteSelection = onRequestDelete,
                 onNavigateUp = { fileListViewModel.navigateUp() },
                 onSortChanged = { fileListViewModel.setSortOrder(it) },
                 onToggleHidden = { fileListViewModel.toggleHiddenFiles() },
@@ -927,11 +945,15 @@ private fun ExpandedLayout(
                     canSingleRename = canSingleRename && !activeLeft,
                     canBatchRename = canBatchRename && !activeLeft,
                     canMoveToVault = canMoveToVault && !activeLeft,
+                    canShareSelection = canShareSelection && !activeLeft,
+                    canDeleteSelection = canDeleteSelection && !activeLeft,
                     onClearSelection = { commanderViewModel.clearSelection() },
                     onCompareSelection = triggerCompare,
                     onSingleRenameSelection = triggerSingleRename,
                     onBatchRenameSelection = triggerBatchRename,
                     onMoveToVaultSelection = triggerMoveToVault,
+                    onShareSelection = triggerShare,
+                    onDeleteSelection = onRequestDelete,
                     onNavigateUp = { rightViewModel.navigateUp() },
                     onSortChanged = { rightViewModel.setSortOrder(it) },
                     onToggleHidden = { rightViewModel.toggleHiddenFiles() },

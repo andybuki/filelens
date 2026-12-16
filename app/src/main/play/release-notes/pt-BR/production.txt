@@ -1,7 +1,7 @@
-FileLens 1.2.5
+FileLens 1.2.6
 
-• Um app Android disfarçado de foto ou documento (por exemplo, wedding_invitation.jpg) agora é marcado como perigoso e recebe nível de risco alto.
-• Detecta extensões duplas como boleto.pdf.apk e caracteres ocultos que invertem o final do nome de um arquivo.
-• Arquivos do Word, Excel, PowerPoint e EPUB são reconhecidos pelo conteúdo, não só pelo nome.
+• Compartilhar e Excluir agora estão na barra de seleção: toque e segure um arquivo para compartilhá-lo ou enviá-lo à lixeira.
+• Configurações → Sobre: relate um problema ou sugira uma ideia por e-mail.
+• As configurações mostram a versão instalada.
 
 Offline. Sem contas. Sem rastreamento.

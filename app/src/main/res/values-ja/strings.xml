@@ -14,6 +14,7 @@
     <string name="action_save">保存</string>
     <string name="action_create">作成</string>
     <string name="action_delete">削除</string>
+    <string name="action_share">共有</string>
     <string name="action_rename">名前を変更</string>
     <string name="action_copy">コピー</string>
     <string name="action_move">移動</string>

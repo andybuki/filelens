@@ -1,0 +1,7 @@
+FileLens 1.2.6
+
+• Paylaş ve Sil artık seçim çubuğunda: bir dosyaya uzun basarak paylaşın veya çöp kutusuna taşıyın.
+• Ayarlar → Hakkında: e-postayla sorun bildirin veya fikir önerin.
+• Ayarlar yüklü sürümü gösterir.
+
+Çevrimdışı. Hesap yok. İzleme yok.
