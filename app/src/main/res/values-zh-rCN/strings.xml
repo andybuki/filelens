@@ -333,6 +333,13 @@
 
     <string name="settings_about_app_name">FileLens Commander</string>
     <string name="settings_about_version">版本 %1$s</string>
+    <string name="settings_rate">为 FileLens 评分</string>
+    <string name="settings_rate_desc">在 Google Play 上的评价能帮助其他人找到这款应用。</string>
+    <string name="settings_feedback">报告问题或提出建议</string>
+    <string name="settings_feedback_desc">给开发者发送电子邮件。在这里报告的问题会更快得到修复。</string>
+    <string name="feedback_email_subject">FileLens %1$s 反馈</string>
+    <string name="feedback_email_body">请描述发生了什么或您希望的功能:\n\n\n---\nFileLens %1$s\n设备:%2$s\nAndroid:%3$s</string>
+    <string name="feedback_no_email_app">未找到邮件应用。请写信至 %1$s</string>
     <string name="settings_about_vision_label">愿景</string>
     <string name="settings_about_vision_text">浏览文件，窥视内部，打开前先了解。离线、设备端、无需账号。</string>
     <string name="settings_licenses_intro">FileLens 基于以下开源库构建：</string>

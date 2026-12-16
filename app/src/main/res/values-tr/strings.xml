@@ -333,6 +333,13 @@
 
     <string name="settings_about_app_name">FileLens Commander</string>
     <string name="settings_about_version">Sürüm %1$s</string>
+    <string name="settings_rate">FileLens\'i değerlendir</string>
+    <string name="settings_rate_desc">Google Play\'deki bir yorum, başkalarının uygulamayı bulmasına yardımcı olur.</string>
+    <string name="settings_feedback">Sorun bildir veya fikir öner</string>
+    <string name="settings_feedback_desc">Geliştiriciye e-posta yaz. Burada bildirilen sorunlar daha hızlı düzeltilir.</string>
+    <string name="feedback_email_subject">FileLens %1$s geri bildirimi</string>
+    <string name="feedback_email_body">Ne olduğunu veya ne istediğini anlat:\n\n\n---\nFileLens %1$s\nCihaz: %2$s\nAndroid: %3$s</string>
+    <string name="feedback_no_email_app">E-posta uygulaması bulunamadı. %1$s adresine yaz</string>
     <string name="settings_about_vision_label">Vizyon</string>
     <string name="settings_about_vision_text">Dosyalara gözat, içine bak, açmadan önce anla. Çevrimdışı, cihazda, hesap gerektirmez.</string>
     <string name="settings_licenses_intro">FileLens şu açık kaynak kütüphaneler üzerine kurulmuştur:</string>

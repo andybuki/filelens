@@ -333,6 +333,13 @@
 
     <string name="settings_about_app_name">FileLens Commander</string>
     <string name="settings_about_version">Version %1$s</string>
+    <string name="settings_rate">FileLens bewerten</string>
+    <string name="settings_rate_desc">Eine Bewertung bei Google Play hilft anderen, die App zu finden.</string>
+    <string name="settings_feedback">Problem melden oder Idee vorschlagen</string>
+    <string name="settings_feedback_desc">Schreib dem Entwickler eine E-Mail. Hier gemeldete Probleme werden schneller behoben.</string>
+    <string name="feedback_email_subject">Feedback zu FileLens %1$s</string>
+    <string name="feedback_email_body">Beschreibe, was passiert ist oder was du dir wünschst:\n\n\n---\nFileLens %1$s\nGerät: %2$s\nAndroid: %3$s</string>
+    <string name="feedback_no_email_app">Keine E-Mail-App gefunden. Schreib an %1$s</string>
     <string name="settings_about_vision_label">Vision</string>
     <string name="settings_about_vision_text">Dateien durchsuchen, hineinsehen, verstehen vor dem Öffnen. Offline, auf dem Gerät, ohne Konten.</string>
     <string name="settings_licenses_intro">FileLens basiert auf diesen Open-Source-Bibliotheken:</string>
