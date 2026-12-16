@@ -1,7 +1,7 @@
-FileLens 1.2.5
+FileLens 1.2.6
 
-• Une application Android déguisée en photo ou en document (par exemple wedding_invitation.jpg) est désormais signalée comme dangereuse et reçoit un niveau de risque élevé.
-• Détecte les doubles extensions comme facture.pdf.apk et les caractères cachés qui inversent la fin d'un nom de fichier.
-• Les fichiers Word, Excel, PowerPoint et EPUB sont reconnus par leur contenu, pas seulement par leur nom.
+• Partager et Supprimer sont maintenant dans la barre de sélection : appui long sur un fichier pour le partager ou le mettre à la corbeille.
+• Paramètres → À propos : signalez un problème ou proposez une idée par e-mail.
+• Les paramètres affichent la version installée.
 
 Hors ligne. Sans compte. Sans pistage.

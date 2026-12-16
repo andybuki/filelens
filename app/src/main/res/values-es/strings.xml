@@ -12,6 +12,7 @@
     <string name="action_save">Guardar</string>
     <string name="action_create">Crear</string>
     <string name="action_delete">Eliminar</string>
+    <string name="action_share">Compartir</string>
     <string name="action_rename">Renombrar</string>
     <string name="action_copy">Copiar</string>
     <string name="action_move">Mover</string>

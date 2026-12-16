@@ -1,0 +1,7 @@
+FileLens 1.2.6
+
+• Condividi ed Elimina sono ora nella barra di selezione: tieni premuto un file per condividerlo o spostarlo nel cestino.
+• Impostazioni → Info: segnala un problema o suggerisci un'idea via email.
+• Le impostazioni mostrano la versione installata.
+
+Offline. Nessun account. Nessun tracciamento.

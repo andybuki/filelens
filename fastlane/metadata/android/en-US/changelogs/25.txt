@@ -1,0 +1,7 @@
+FileLens 1.2.6
+
+• Share and Delete are now in the selection bar: long-press a file to share it or move it to the recycle bin.
+• Settings → About: report a problem or suggest an idea by email.
+• Settings shows the installed version number.
+
+Offline. No accounts. No tracking.

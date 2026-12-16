@@ -101,6 +101,8 @@ fun FileListPanel(
     canSingleRename: Boolean = false,
     canBatchRename: Boolean = false,
     canMoveToVault: Boolean = false,
+    canShareSelection: Boolean = false,
+    canDeleteSelection: Boolean = false,
     onFileClick: (FileItem) -> Unit,
     onFileLongClick: (FileItem) -> Unit = {},
     onClearSelection: () -> Unit = {},
@@ -108,6 +110,8 @@ fun FileListPanel(
     onSingleRenameSelection: () -> Unit = {},
     onBatchRenameSelection: () -> Unit = {},
     onMoveToVaultSelection: () -> Unit = {},
+    onShareSelection: () -> Unit = {},
+    onDeleteSelection: () -> Unit = {},
     onNavigateUp: () -> Unit,
     onSortChanged: (SortOrder) -> Unit,
     onToggleHidden: () -> Unit,
@@ -163,7 +167,11 @@ fun FileListPanel(
                 canBatchRename = canBatchRename,
                 onBatchRename = onBatchRenameSelection,
                 canMoveToVault = canMoveToVault,
-                onMoveToVault = onMoveToVaultSelection
+                onMoveToVault = onMoveToVaultSelection,
+                canShare = canShareSelection,
+                onShare = onShareSelection,
+                canDelete = canDeleteSelection,
+                onDelete = onDeleteSelection
             )
 
             AnimatedVisibility(

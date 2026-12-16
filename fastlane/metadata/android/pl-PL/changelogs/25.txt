@@ -1,0 +1,7 @@
+FileLens 1.2.6
+
+• Udostępnij i Usuń są teraz na pasku zaznaczenia: przytrzymaj plik, aby go udostępnić lub przenieść do kosza.
+• Ustawienia → O aplikacji: zgłoś problem lub zaproponuj pomysł e-mailem.
+• Ustawienia pokazują zainstalowaną wersję.
+
+Offline. Bez kont. Bez śledzenia.
