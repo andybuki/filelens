@@ -133,7 +133,11 @@ class CommanderViewModel @Inject constructor(
             val paths = _state.value.selectedPaths.toList()
             try {
                 lastTrashed = trashUseCase.moveToTrash(paths)
-                _events.emit("${paths.size} item(s) moved to trash (Ctrl+Z to undo)")
+                val failed = paths.size - lastTrashed.size
+                _events.emit(
+                    if (failed == 0) "${paths.size} item(s) moved to trash (Ctrl+Z to undo)"
+                    else "${lastTrashed.size} item(s) moved to trash, $failed could not be deleted"
+                )
                 clearSelection()
                 dismissDialog()
                 onDone()

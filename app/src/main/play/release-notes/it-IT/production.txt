@@ -1,5 +1,6 @@
-FileLens 1.2.6
+FileLens 1.2.7
 
+• Ora l'eliminazione delle cartelle funziona: prima la cartella restava al suo posto anche se l'app la indicava come eliminata.
 • Condividi ed Elimina sono ora nella barra di selezione: tieni premuto un file per condividerlo o spostarlo nel cestino.
 • Impostazioni → Info: segnala un problema o suggerisci un'idea via email.
 • Le impostazioni mostrano la versione installata.

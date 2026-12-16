@@ -1,0 +1,8 @@
+FileLens 1.2.7
+
+• Excluir pastas agora funciona: antes a pasta continuava no lugar, embora o app informasse que tinha sido excluída.
+• Compartilhar e Excluir agora estão na barra de seleção: toque e segure um arquivo para compartilhá-lo ou enviá-lo à lixeira.
+• Configurações → Sobre: relate um problema ou sugira uma ideia por e-mail.
+• As configurações mostram a versão instalada.
+
+Offline. Sem contas. Sem rastreamento.

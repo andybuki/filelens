@@ -193,19 +193,32 @@ class TrashUseCase @Inject constructor(
         }
     }
 
-    private fun copyAndDelete(source: File, target: File): Boolean {
-        return try {
-            source.inputStream().use { input ->
-                target.outputStream().use { output -> input.copyTo(output) }
-            }
-            source.delete()
-            true
-        } catch (_: Exception) {
-            try {
-                if (target.exists()) target.delete()
+    companion object {
+        /**
+         * Moves [source] to [target] across file systems (the trash lives in
+         * app storage, so a plain rename from shared storage fails). Works for
+         * files and folders. Returns true only when the source is gone; if the
+         * source could not be removed at all, the copy is dropped again so
+         * nothing is duplicated. A partly removed folder keeps its copy, so no
+         * file is lost.
+         */
+        internal fun copyAndDelete(source: File, target: File): Boolean {
+            val copied = try {
+                if (source.isDirectory) source.copyRecursively(target, overwrite = false)
+                else { source.copyTo(target, overwrite = false); true }
             } catch (_: Exception) {
+                false
             }
-            false
+            if (!copied) {
+                target.deleteRecursively()
+                return false
+            }
+            val sourceGone = if (source.isDirectory) source.deleteRecursively() else source.delete()
+            if (sourceGone || !source.exists()) return true
+            if (source.isFile || source.walkTopDown().count() == target.walkTopDown().count()) {
+                target.deleteRecursively()
+            }
+            return false
         }
     }
 }
