@@ -280,6 +280,13 @@
     <string name="settings_backup_desc">Guarda tu configuración, marcadores, archivos recientes y carpetas frecuentes en un archivo JSON que podrás restaurar más adelante.</string>
     <string name="settings_about_app_name">FileLens Commander</string>
     <string name="settings_about_version">Versión %1$s</string>
+    <string name="settings_rate">Valorar FileLens</string>
+    <string name="settings_rate_desc">Una reseña en Google Play ayuda a otras personas a encontrar la app.</string>
+    <string name="settings_feedback">Informar de un problema o sugerir una idea</string>
+    <string name="settings_feedback_desc">Escribe al desarrollador por correo. Los problemas que se informan aquí se corrigen antes.</string>
+    <string name="feedback_email_subject">Comentarios sobre FileLens %1$s</string>
+    <string name="feedback_email_body">Describe qué ocurrió o qué te gustaría:\n\n\n---\nFileLens %1$s\nDispositivo: %2$s\nAndroid: %3$s</string>
+    <string name="feedback_no_email_app">No se encontró ninguna app de correo. Escribe a %1$s</string>
     <string name="settings_about_vision_label">Visión</string>
     <string name="settings_about_vision_text">Explora archivos, echa un vistazo dentro, entiende antes de abrir. Sin conexión, en el dispositivo, sin cuentas.</string>
     <string name="settings_licenses_intro">FileLens está construido sobre estas bibliotecas de código abierto:</string>

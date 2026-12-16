@@ -485,6 +485,13 @@
 
     <string name="settings_about_app_name">FileLens Commander</string>
     <string name="settings_about_version">Version %1$s</string>
+    <string name="settings_rate">Rate FileLens</string>
+    <string name="settings_rate_desc">A review on Google Play helps other people find the app.</string>
+    <string name="settings_feedback">Report a problem or suggest an idea</string>
+    <string name="settings_feedback_desc">Write to the developer by email. Problems reported here get fixed faster.</string>
+    <string name="feedback_email_subject">FileLens %1$s feedback</string>
+    <string name="feedback_email_body">Describe what happened or what you would like:\n\n\n---\nFileLens %1$s\nDevice: %2$s\nAndroid: %3$s</string>
+    <string name="feedback_no_email_app">No email app found. Write to %1$s</string>
     <string name="settings_theme">Theme</string>
     <string name="settings_version_dialog_title">Change version</string>
     <string name="settings_version_dialog_desc">Enter a custom version number to display.</string>

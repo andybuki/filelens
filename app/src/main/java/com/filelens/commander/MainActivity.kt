@@ -48,6 +48,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.filelens.commander.ui.navigation.FileLensNavGraph
 import com.filelens.commander.ui.theme.FileLensTheme
+import com.filelens.commander.ui.util.InAppReview
 import com.filelens.commander.viewmodel.SettingsViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -231,6 +232,11 @@ class MainActivity : FragmentActivity() {
     override fun onResume() {
         super.onResume()
         checkStoragePermission()
+        // After a Safe Share from the share sheet, the rating prompt waits until
+        // the user is back in the app and it has settled on screen.
+        window.decorView.postDelayed({
+            if (!isFinishing && !isDestroyed) InAppReview.onAppResumed(this)
+        }, 1500)
     }
 
     private fun checkStoragePermission() {

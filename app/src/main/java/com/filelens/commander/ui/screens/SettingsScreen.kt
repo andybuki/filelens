@@ -27,9 +27,11 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.StarRate
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material3.AlertDialog
@@ -81,6 +83,7 @@ import com.filelens.commander.domain.model.ThemeMode
 import kotlin.math.roundToInt
 import com.filelens.commander.ui.theme.Eyebrow
 import com.filelens.commander.ui.theme.FlOnAccent
+import com.filelens.commander.ui.util.ReviewLauncher
 import com.filelens.commander.viewmodel.SettingsViewModel
 
 private val HeaderInk = FlOnAccent
@@ -406,6 +409,24 @@ fun SettingsScreen(
                 VersionRow(
                     appName = stringResource(R.string.settings_about_app_name),
                     currentVersion = stringResource(R.string.settings_about_version, installedVersionName())
+                )
+                Divider()
+                val context = androidx.compose.ui.platform.LocalContext.current
+                val version = installedVersionName()
+                if (ReviewLauncher.isAvailable) {
+                    DisclosureRow(
+                        icon = Icons.Filled.StarRate,
+                        label = stringResource(R.string.settings_rate),
+                        description = stringResource(R.string.settings_rate_desc),
+                        onClick = { openPlayListing(context) }
+                    )
+                    Divider()
+                }
+                DisclosureRow(
+                    icon = Icons.Filled.Email,
+                    label = stringResource(R.string.settings_feedback),
+                    description = stringResource(R.string.settings_feedback_desc),
+                    onClick = { sendFeedback(context, version) }
                 )
                 Divider()
                 PrivacyPromiseBlock()
@@ -1079,5 +1100,47 @@ private fun installedVersionName(): String {
         runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
             .getOrNull()
             .orEmpty()
+    }
+}
+
+private const val FEEDBACK_EMAIL = "andrey.bukhman@gmail.com"
+
+/** Opens FileLens in the Play Store app, or on the web when it is missing. */
+private fun openPlayListing(context: android.content.Context) {
+    val id = context.packageName
+    val market = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("market://details?id=$id"))
+        .setPackage("com.android.vending")
+        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+    val web = android.content.Intent(
+        android.content.Intent.ACTION_VIEW,
+        android.net.Uri.parse("https://play.google.com/store/apps/details?id=$id")
+    ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+    runCatching { context.startActivity(market) }
+        .recoverCatching { context.startActivity(web) }
+}
+
+/**
+ * Opens an email to the developer. The app, device and Android version are
+ * filled in so bug reports can be reproduced; the user sees and can edit them
+ * before sending. Nothing is sent by the app itself.
+ */
+private fun sendFeedback(context: android.content.Context, version: String) {
+    val body = context.getString(
+        R.string.feedback_email_body,
+        version,
+        "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}",
+        "${android.os.Build.VERSION.RELEASE} (SDK ${android.os.Build.VERSION.SDK_INT})"
+    )
+    val intent = android.content.Intent(android.content.Intent.ACTION_SENDTO, android.net.Uri.parse("mailto:"))
+        .putExtra(android.content.Intent.EXTRA_EMAIL, arrayOf(FEEDBACK_EMAIL))
+        .putExtra(android.content.Intent.EXTRA_SUBJECT, context.getString(R.string.feedback_email_subject, version))
+        .putExtra(android.content.Intent.EXTRA_TEXT, body)
+        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+    runCatching { context.startActivity(intent) }.onFailure {
+        android.widget.Toast.makeText(
+            context,
+            context.getString(R.string.feedback_no_email_app, FEEDBACK_EMAIL),
+            android.widget.Toast.LENGTH_LONG
+        ).show()
     }
 }

@@ -333,6 +333,13 @@
 
     <string name="settings_about_app_name">FileLens Commander</string>
     <string name="settings_about_version">Версія %1$s</string>
+    <string name="settings_rate">Оцінити FileLens</string>
+    <string name="settings_rate_desc">Відгук у Google Play допомагає іншим знайти застосунок.</string>
+    <string name="settings_feedback">Повідомити про проблему або запропонувати ідею</string>
+    <string name="settings_feedback_desc">Напишіть розробнику email. Проблеми, про які повідомляють тут, виправляються швидше.</string>
+    <string name="feedback_email_subject">Відгук про FileLens %1$s</string>
+    <string name="feedback_email_body">Опишіть, що сталося або чого б ви хотіли:\n\n\n---\nFileLens %1$s\nПристрій: %2$s\nAndroid: %3$s</string>
+    <string name="feedback_no_email_app">Поштовий застосунок не знайдено. Напишіть на %1$s</string>
     <string name="settings_about_vision_label">Концепція</string>
     <string name="settings_about_vision_text">Переглядайте файли, зазирайте всередину, розумійте перед відкриттям. Офлайн, на пристрої, без облікових записів.</string>
     <string name="settings_licenses_intro">FileLens побудовано на таких бібліотеках з відкритим кодом:</string>

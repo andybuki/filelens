@@ -11,22 +11,22 @@ class InAppReviewTest {
 
     @Test
     fun `asks once enough value and time have passed`() {
-        assertTrue(InAppReview.shouldAsk(points = 6, firstSeen = now - 3 * day, lastAsked = 0, now = now))
+        assertTrue(InAppReview.shouldAsk(points = 4, firstSeen = now - 2 * day, lastAsked = 0, now = now))
     }
 
     @Test
     fun `waits for enough points`() {
-        assertFalse(InAppReview.shouldAsk(points = 5, firstSeen = now - 30 * day, lastAsked = 0, now = now))
+        assertFalse(InAppReview.shouldAsk(points = 3, firstSeen = now - 30 * day, lastAsked = 0, now = now))
     }
 
     @Test
     fun `never asks on the first days of use`() {
-        assertFalse(InAppReview.shouldAsk(points = 50, firstSeen = now - day, lastAsked = 0, now = now))
+        assertFalse(InAppReview.shouldAsk(points = 50, firstSeen = now - day / 2, lastAsked = 0, now = now))
     }
 
     @Test
     fun `respects the re-ask interval`() {
-        assertFalse(InAppReview.shouldAsk(points = 6, firstSeen = now - 365 * day, lastAsked = now - 30 * day, now = now))
-        assertTrue(InAppReview.shouldAsk(points = 6, firstSeen = now - 365 * day, lastAsked = now - 121 * day, now = now))
+        assertFalse(InAppReview.shouldAsk(points = 4, firstSeen = now - 365 * day, lastAsked = now - 59 * day, now = now))
+        assertTrue(InAppReview.shouldAsk(points = 4, firstSeen = now - 365 * day, lastAsked = now - 61 * day, now = now))
     }
 }
