@@ -1,0 +1,8 @@
+FileLens 1.2.7
+
+• Deleting a folder now works: before, folders stayed in place although the app reported them as deleted.
+• Share and Delete are now in the selection bar: long-press a file to share it or move it to the recycle bin.
+• Settings → About: report a problem or suggest an idea by email.
+• Settings shows the installed version number.
+
+Offline. No accounts. No tracking.

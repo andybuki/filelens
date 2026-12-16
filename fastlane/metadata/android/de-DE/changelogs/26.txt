@@ -1,0 +1,8 @@
+FileLens 1.2.7
+
+• Ordner löschen funktioniert jetzt: Vorher blieben Ordner erhalten, obwohl die App sie als gelöscht meldete.
+• Teilen und Löschen sind jetzt in der Auswahlleiste: Datei lange drücken, um sie zu teilen oder in den Papierkorb zu verschieben.
+• Einstellungen → Info: Problem melden oder Idee vorschlagen per E-Mail.
+• Die Einstellungen zeigen die installierte Version.
+
+Offline. Keine Konten. Kein Tracking.

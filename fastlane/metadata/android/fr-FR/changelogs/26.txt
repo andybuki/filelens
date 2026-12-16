@@ -1,0 +1,8 @@
+FileLens 1.2.7
+
+• La suppression de dossiers fonctionne : auparavant, le dossier restait en place alors que l'application le disait supprimé.
+• Partager et Supprimer sont maintenant dans la barre de sélection : appui long sur un fichier pour le partager ou le mettre à la corbeille.
+• Paramètres → À propos : signalez un problème ou proposez une idée par e-mail.
+• Les paramètres affichent la version installée.
+
+Hors ligne. Sans compte. Sans pistage.

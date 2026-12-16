@@ -1,0 +1,8 @@
+FileLens 1.2.7
+
+• Ahora se pueden eliminar carpetas: antes la carpeta seguía ahí aunque la app indicaba que se había eliminado.
+• Compartir y Eliminar están ahora en la barra de selección: mantén pulsado un archivo para compartirlo o moverlo a la papelera.
+• Ajustes → Acerca de: informa de un problema o sugiere una idea por correo.
+• Los ajustes muestran la versión instalada.
+
+Sin conexión. Sin cuentas. Sin rastreo.
